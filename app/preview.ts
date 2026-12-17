@@ -3,18 +3,24 @@
 export const temples = [
   {
     id: "la-mancha",
+    hours: "8 AM – 8 PM",
+    arti: ["08:30", "18:30"],
     name: "Hari Om Radha Krishna Temple",
     area: "Sacramento · La Mancha Way",
     address: "7778 La Mancha Way, Sacramento, CA 95823",
   },
   {
     id: "williams",
+    hours: "9 AM – 7 PM",
+    arti: ["09:30", "18:00"],
     name: "Atul Bal Ashram Surya Temple",
     area: "Williams · 7th Street",
     address: "169 7th Street, Williams, CA 95987",
   },
   {
     id: "rio-linda",
+    hours: "8 AM – 7 PM",
+    arti: ["08:30", "18:00"],
     name: "Jai Shiv Shakti Temple",
     area: "Sacramento · Rio Linda Blvd",
     address: "3225 Rio Linda Blvd, Sacramento, CA 95838",
@@ -23,6 +29,62 @@ export const temples = [
 
 export type Temple = (typeof temples)[number];
 export const office = { phone: "(916) 689-5000", href: "tel:+19166895000" };
+
+export function directions(temple: Temple) {
+  return (
+    "https://www.google.com/maps/dir/?api=1&destination=" +
+    encodeURIComponent(temple.address)
+  );
+}
+
+// Local California time, HH:mm.
+export const programs: {
+  weekday: number;
+  firstOnly?: boolean;
+  name: string;
+  start: string;
+  sites: Temple["id"][];
+}[] = [
+  {
+    weekday: 0,
+    name: "Maha Kasht Nivaaran Yagna",
+    start: "10:00",
+    sites: ["la-mancha", "williams"],
+  },
+  {
+    weekday: 1,
+    name: "Rudra Abhishekem",
+    start: "18:30",
+    sites: ["la-mancha", "rio-linda"],
+  },
+  {
+    weekday: 2,
+    name: "Hanuman Chalisa & Rama Katha",
+    start: "18:30",
+    sites: ["la-mancha", "williams"],
+  },
+  {
+    weekday: 4,
+    name: "Guru Bhajans",
+    start: "18:30",
+    sites: ["la-mancha", "rio-linda"],
+  },
+  {
+    weekday: 5,
+    firstOnly: true,
+    name: "Mata Jagran & Kaal Bhairav Pooja",
+    start: "18:30",
+    sites: ["la-mancha"],
+  },
+  {
+    weekday: 6,
+    name: "Sani Puja",
+    start: "10:00",
+    sites: ["la-mancha", "williams", "rio-linda"],
+  },
+];
+
+export const sampleTimes = ["10:00 AM", "1:30 PM", "4:00 PM"];
 
 export type Service = {
   id: string;

@@ -1,30 +1,19 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  MapPin,
-  Sun,
-  Moon,
-} from "lucide-react";
+import { ArrowRight, ArrowUp, MapPin } from "lucide-react";
 import Navigation from "./nav";
-import { temples } from "./preview";
+import { Programs, VisitSummary } from "./programs";
 import Services from "./services";
-import { TempleProvider } from "./temple";
-
-const programs = [
-  ["Sunday", "Maha Kasht Nivaaran Yagna", "10 AM"],
-  ["Monday", "Rudra Abhishekem", "6:30 PM"],
-  ["Tuesday", "Hanuman Chalisa & Rama Katha", "6:30 PM"],
-  ["Thursday", "Guru Bhajans", "6:30 PM"],
-  ["First Friday", "Mata Jagran & Kaal Bhairav Pooja", "6:30 PM"],
-  ["Saturday", "Sani Puja", "10 AM"],
-];
+import { Locations, TempleProvider } from "./temple";
 
 function Lotus() {
   return (
     <div className="ornament" aria-hidden="true">
-      <svg viewBox="0 0 80 44" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg
+        viewBox="0 0 80 44"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
         <path d="M40 39Q19 25 40 3Q61 25 40 39ZM40 39Q16 38 14 11Q25 12 31 20M40 39Q64 38 66 11Q55 12 49 20M40 39Q16 46 2 24L18 26M40 39Q64 46 78 24L62 26" />
       </svg>
     </div>
@@ -66,117 +55,65 @@ export default function Home() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Navigation />
-      <main id="main">
-        <section className="hero wrap" data-enter="">
-          <div className="intro">
-            <Lotus />
-            <h1>
-              Hari Om
-              <br />
-              Hindu Temple
-            </h1>
-            <p>
-              Join us for daily arti, weekly gatherings and Hindu ceremonies in
-              Sacramento and Williams, California.
-            </p>
-            <div className="actions">
-              <a className="pill" href="#services">
-                Explore services <ArrowRight size={18} />
-              </a>
-              <a className="pill outline" href="#visit">
-                <MapPin size={18} /> Plan a visit
-              </a>
+      <TempleProvider>
+        <Navigation />
+        <main id="main">
+          <section className="hero wrap" data-enter="">
+            <div className="intro">
+              <Lotus />
+              <h1>
+                Hari Om
+                <br />
+                Hindu Temple
+              </h1>
+              <p>
+                Join us for daily arti, weekly gatherings and Hindu ceremonies
+                in Sacramento and Williams, California.
+              </p>
+              <div className="actions">
+                <a className="pill" href="#services">
+                  Book a service <ArrowRight size={18} />
+                </a>
+                <a className="pill outline" href="#visit">
+                  <MapPin size={18} /> Plan a visit
+                </a>
+              </div>
+              <VisitSummary />
             </div>
-            <div className="times">
-              <strong>Daily arti</strong>
-              <span>
-                <Sun />
-                8:30 AM
-              </span>
-              <span>
-                <Moon />
-                6:30 PM
-              </span>
+            <div className="arch">
+              <ArchTrim />
+              <Image
+                src="/radha-krishna.jpg"
+                alt="Temple painting of Radha and Krishna with a flute beneath a garland"
+                width={768}
+                height={1024}
+                sizes="(max-width: 850px) min(80vw, 410px), min(38vw, 520px)"
+                preload
+              />
             </div>
-          </div>
-          <div className="arch">
-            <ArchTrim />
-            <Image
-              src="/radha-krishna.jpg"
-              alt="Temple painting of Radha and Krishna with a flute beneath a garland"
-              width={768}
-              height={1024}
-              sizes="(max-width: 850px) min(80vw, 410px), min(38vw, 520px)"
-              preload
-            />
-          </div>
-        </section>
-        <section id="services">
-          <div className="wrap split">
-            <Image
-              src="/ganesha.jpg"
-              width={768}
-              height={1024}
-              sizes="(max-width: 850px) min(90vw, 400px), min(38vw, 480px)"
-              alt="Ganesha adorned with flowers and blue silk at the temple"
-            />
-            <TempleProvider>
+          </section>
+          <section id="services">
+            <div className="wrap split">
+              <Image
+                src="/ganesha.jpg"
+                width={768}
+                height={1024}
+                sizes="(max-width: 850px) min(90vw, 400px), min(38vw, 480px)"
+                alt="Ganesha adorned with flowers and blue silk at the temple"
+              />
               <Services />
-            </TempleProvider>
-          </div>
-        </section>
-        <section id="programs" className="wrap split">
-          <div>
-            <Lotus />
-            <h2>Weekly programs</h2>
-            <p>
-              Daily arti begins at 8:30 AM and 6:30 PM. For location details and
-              holiday changes, call{" "}
-              <a href="tel:+19166895000">(916) 689-5000</a>.
-            </p>
-          </div>
-          <ul>
-            {programs.map(([day, title, time]) => (
-              <li key={day}>
-                <b>{day}</b>
-                <span>{title}</span>
-                <span>{time}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section id="visit">
-          <div className="wrap">
-            <h2>Plan a visit</h2>
-            <p>
-              Call <a href="tel:+19166895000">(916) 689-5000</a> to confirm
-              visiting hours.
-            </p>
-            {temples.map(({ name, address }) => (
-              <a
-                key={name}
-                className="location"
-                href={
-                  "https://www.google.com/maps/dir/?api=1&destination=" +
-                  encodeURIComponent(address)
-                }
-              >
-                <h3>{name}</h3>
-                <span>{address}</span>
-                <span className="directions">
-                  Directions <ArrowUpRight size={20} />
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
+            </div>
+          </section>
+          <Programs />
+          <Locations />
+        </main>
+      </TempleProvider>
       <footer>
         <div className="wrap">
           <a className="brand" href="#home">
             <span aria-hidden>ॐ</span> Hari Om Hindu Temple
           </a>
+          <a href="https://hariomhindutemple.org/contact/">Contact</a>
           <a href="#home">
             Back to top <ArrowUp size={17} />
           </a>
