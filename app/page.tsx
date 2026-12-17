@@ -69,8 +69,8 @@ export default async function Home({
       >
         <Navigation />
         <main id="main">
-          <div className="hero-patterns" aria-hidden="true" />
           <section className="hero wrap" data-enter="">
+            <div className="hero-patterns" aria-hidden="true" />
             <div className="intro">
               <Lotus />
               <h1>

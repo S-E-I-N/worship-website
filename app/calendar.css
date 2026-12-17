@@ -1,4 +1,4 @@
-/* Keep the lattice and edge fades still as the circular ornaments turn. */
+/* The lattice fades at an edge. Each rotating mandala has its own full square. */
 #main,
 #services,
 .giving,
@@ -22,15 +22,9 @@
   inset: 0;
 }
 .hero-patterns {
-  max-height: max(76vw, 900px);
-  overflow: clip;
-  mask-image: linear-gradient(
-    90deg,
-    black,
-    transparent 14%,
-    transparent 49%,
-    black 78%
-  );
+  width: min(96vw, 1560px);
+  left: 50%;
+  translate: -50% 0;
 }
 .hero-patterns::before,
 .hero-patterns::after,
@@ -46,17 +40,16 @@
   pointer-events: none;
   aspect-ratio: 1;
   background: url("/mandala.svg") center / contain no-repeat;
-  opacity: 0.29;
 }
 .hero-patterns::before {
-  width: min(66vw, 1040px);
-  right: max(-16vw, -252px);
-  top: max(-17vw, -268px);
+  width: min(13vw, 176px);
+  left: 36%;
+  top: min(1.5vw, 22px);
 }
 .hero-patterns::after {
-  width: min(44vw, 720px);
-  left: max(-22vw, -360px);
-  top: min(20vw, 330px);
+  width: min(9.5vw, 160px);
+  right: 0;
+  top: min(1.5vw, 25px);
 }
 #services::before,
 .giving::before {
@@ -65,38 +58,42 @@
   mask-image: linear-gradient(90deg, black, transparent 51%);
 }
 #services::after {
-  width: min(38vw, 620px);
-  top: max(-15vw, -245px);
-  right: max(-19vw, -310px);
-  opacity: 0.23;
+  width: min(15vw, 224px);
+  top: min(2vw, 30px);
+  right: 3%;
 }
 .giving::before {
   mask-image: linear-gradient(90deg, transparent 74%, black);
 }
 .giving::after {
-  width: min(42vw, 640px);
+  width: min(23vw, 50% - 318px, 328px);
   top: 50%;
   translate: 0 -50%;
-  left: max(-20vw, -305px);
-  opacity: 0.26;
+  left: 3%;
 }
 #visit::before,
 .editor-banner::before {
   background: url("/jali.svg") left top / 88px auto;
   opacity: 0.32;
-  mask-image: linear-gradient(
-    90deg,
-    black,
-    transparent 26%,
-    transparent 62%,
-    black
-  );
+  mask-image: linear-gradient(90deg, black, transparent 26%);
 }
 #visit::after,
 .editor-banner::after {
-  width: 52vw;
-  right: -14vw;
-  bottom: -19vw;
+  filter: brightness(1.65);
+}
+#visit::after {
+  width: clamp(100px, 9vw, 144px);
+  right: 7%;
+  bottom: 14px;
+}
+.editor-banner::after {
+  width: min(16vw, 196px);
+  right: 5%;
+  top: 50%;
+  translate: 0 -50%;
+}
+.editor-banner .wrap {
+  padding-right: min(19vw, 230px);
 }
 @keyframes turn-mandala {
   from {
@@ -149,9 +146,11 @@
 .site-info::before {
   top: 50%;
   translate: 0 -50%;
-  right: -12vw;
-  width: min(60vw, 740px);
-  opacity: 0.32;
+  right: 6%;
+  width: min(30vw, 352px);
+}
+.site-info .wrap {
+  padding-right: min(32vw, 384px);
 }
 .site-info h1 {
   max-width: 17ch;
@@ -197,10 +196,14 @@
   overflow-wrap: anywhere;
 }
 .special::before {
-  width: 270px;
-  right: -105px;
-  top: -120px;
-  opacity: 0.26;
+  position: relative;
+  float: right;
+  width: clamp(70px, 6vw, 96px);
+  margin: 0 0 8px 14px;
+}
+.special time {
+  display: block;
+  text-wrap: balance;
 }
 .special h3,
 .flyer h3 {
@@ -230,10 +233,7 @@
   color: var(--wine);
 }
 .flyer {
-  background:
-    linear-gradient(#fffbf3dc, #fffbf3 38%),
-    url("/mandala.svg") center top -240px/480px no-repeat,
-    var(--paper);
+  background: var(--paper);
   text-align: center;
   line-height: 1.55;
   outline: 1px solid var(--gold);
@@ -250,10 +250,21 @@
   color: var(--wine);
 }
 .flyer-om {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   font:
     52px/1.3 Georgia,
     serif;
   color: #a94c13;
+}
+.flyer-om::before,
+.flyer-om::after {
+  content: "";
+  width: min(14vw, 64px);
+  aspect-ratio: 1;
+  background: url("/mandala.svg") center / contain no-repeat;
 }
 .flyer-temple {
   margin: 12px 0;
@@ -293,48 +304,65 @@
   }
 }
 @media (max-width: 850px) {
+  .hero-patterns::before,
+  .hero-patterns::after {
+    width: min(18vw, 130px);
+    top: max(10px, 53px - 9vw);
+  }
   .hero-patterns::before {
-    right: -38vw;
-    top: -32vw;
-    width: 84vw;
+    left: 2%;
   }
   .hero-patterns::after {
-    left: -36vw;
-    top: 390px;
-    width: 78vw;
-  }
-  .hero-patterns {
-    max-height: calc(390px + 78vw);
-    mask-image: linear-gradient(
-      90deg,
-      black,
-      transparent 30%,
-      transparent 64%,
-      black
-    );
+    right: 2%;
   }
   #services::before {
     mask-image: linear-gradient(0deg, black, transparent 49%);
   }
   #services::after {
-    width: 58vw;
-    right: -31vw;
-    top: -28vw;
+    width: clamp(54px, 100vw - 296px, 140px);
+    top: 10px;
   }
   .giving::after {
-    width: min(68vw, 380px);
-    left: max(-44vw, -246px);
-    top: 90%;
-    opacity: 0.21;
+    width: clamp(56px, 16vw, 68px);
+    left: 4%;
+    top: 12px;
+    translate: none;
   }
   #visit::before {
     background-size: 70px auto;
   }
   #visit::after {
-    width: 86vw;
+    width: 90px;
+    right: 5%;
   }
 }
 @media (max-width: 600px) {
+  .site-info::before,
+  .editor-banner::after {
+    top: 12px;
+    right: 4%;
+    translate: none;
+    width: clamp(58px, 17vw, 78px);
+  }
+  .site-info .wrap,
+  .editor-banner .wrap {
+    padding-right: 0;
+  }
+  .site-info .place-name,
+  .editor-banner span {
+    display: block;
+    padding-right: 22vw;
+    min-height: 38px;
+  }
+  .visit-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #visit::after {
+    top: 24px;
+    bottom: auto;
+    width: min(21vw, 96px);
+  }
   .regular li {
     grid-template-columns: 1fr auto;
     gap: 6px;

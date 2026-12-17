@@ -203,6 +203,7 @@ nav .pill {
   align-items: center;
 }
 .hero {
+  position: relative;
   min-height: min(calc(100svh - 125px), 890px);
   padding-block: 72px 52px;
 }
@@ -326,19 +327,7 @@ p {
     0 0 0 13px var(--paper),
     0 16px 36px rgba(99, 48, 12, 0.1);
 }
-/* The ivory backing and petals share the arch's center at 40% of its height. */
-.arch::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 40%;
-  translate: -50% -50%;
-  width: 126%;
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--paper) 93%, transparent);
-  pointer-events: none;
-}
+/* The petals share the arch's center at 40% of its height. */
 .arch-trim {
   position: absolute;
   width: 116%;
@@ -880,6 +869,7 @@ footer .wrap {
   .hero {
     gap: 66px;
     text-align: center;
+    padding-top: clamp(42px, 7vw, 68px);
   }
   .intro .ornament,
   .intro .actions {
@@ -954,7 +944,6 @@ footer .wrap {
     font-size: 31px;
   }
   .hero {
-    padding-top: 32px;
     gap: 54px;
   }
   .ornament svg {
