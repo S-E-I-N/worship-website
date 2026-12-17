@@ -296,6 +296,45 @@ h2 {
 .ornament + h2 {
   margin-top: 20px;
 }
+.temple-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--wine);
+}
+.temple-picker svg {
+  flex: none;
+}
+.temple-picker:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.temple-picker:has(:focus-visible) {
+  outline: 3px solid #ad4e16;
+  outline-offset: 2px;
+}
+.temple-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.offerings h2 {
+  margin-bottom: 12px;
+}
+.preview-note {
+  font-size: 15px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+  max-width: none;
+}
 details,
 li,
 .location {
@@ -319,6 +358,20 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
+summary small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: #685047;
+}
+summary strong {
+  margin-left: auto;
+  color: var(--wine);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 summary:after {
   content: "+";
   font-size: 25px;
@@ -329,11 +382,19 @@ summary:after {
 details[open] summary:after {
   content: "−";
 }
-details p {
-  margin: 0 0 20px;
+.terms {
+  padding-bottom: 20px;
+}
+.terms p {
+  font-size: 16px;
+  margin: 0;
+  max-width: none;
+}
+.terms p + p {
+  margin-top: 6px;
 }
 #services .actions {
-  margin-top: 32px;
+  margin-top: 20px;
   gap: 25px;
 }
 #programs {
@@ -518,6 +579,16 @@ footer .wrap {
   }
 }
 @media (max-width: 520px) {
+  summary {
+    gap: 8px;
+  }
+  .temple-picker,
+  #services .link {
+    font-size: 15px;
+  }
+  #services .actions {
+    gap: 16px;
+  }
   .brand {
     font-size: min(6vw, 22px);
     gap: 8px;
@@ -583,7 +654,6 @@ footer .wrap {
 @media (max-width: 365px) {
   #services .actions {
     gap: 8px;
-    flex-direction: column;
   }
   .times strong {
     padding-right: 8px;

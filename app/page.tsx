@@ -6,9 +6,11 @@ import {
   MapPin,
   Sun,
   Moon,
-  Phone,
 } from "lucide-react";
 import Navigation from "./nav";
+import { temples } from "./preview";
+import Services from "./services";
+import { TempleProvider } from "./temple";
 
 const programs = [
   ["Sunday", "Maha Kasht Nivaaran Yagna", "10 AM"],
@@ -17,11 +19,6 @@ const programs = [
   ["Thursday", "Guru Bhajans", "6:30 PM"],
   ["First Friday", "Mata Jagran & Kaal Bhairav Pooja", "6:30 PM"],
   ["Saturday", "Sani Puja", "10 AM"],
-];
-const temples = [
-  ["Hari Om Radha Krishna Temple", "7778 La Mancha Way, Sacramento, CA 95823"],
-  ["Atul Bal Ashram Surya Temple", "169 7th Street, Williams, CA 95987"],
-  ["Jai Shiv Shakti Temple", "3225 Rio Linda Blvd, Sacramento, CA 95838"],
 ];
 
 function Lotus() {
@@ -124,43 +121,9 @@ export default function Home() {
               sizes="(max-width: 850px) min(90vw, 400px), min(38vw, 480px)"
               alt="Ganesha adorned with flowers and blue silk at the temple"
             />
-            <div>
-              <h2>Temple services</h2>
-              <p>
-                Call the temple to arrange a puja or ask about a service. Please
-                confirm the location, fee and availability before visiting.
-              </p>
-              {[
-                [
-                  "Rituals & ceremonies",
-                  "Ask about pujas, yagnas and wedding ceremonies.",
-                ],
-                [
-                  "Spiritual guidance",
-                  "Speak with the office about spiritual counseling or astrology.",
-                ],
-                [
-                  "Classes & community",
-                  "Find out about yoga, meditation and Sanskrit classes.",
-                ],
-              ].map(([name, info]) => (
-                <details key={name}>
-                  <summary>{name}</summary>
-                  <p>{info}</p>
-                </details>
-              ))}
-              <div className="actions">
-                <a className="pill" href="tel:+19166895000">
-                  <Phone size={17} /> Call the temple
-                </a>
-                <a
-                  className="link"
-                  href="https://hariomhindutemple.org/all-activities-2/"
-                >
-                  All activities <ArrowUpRight />
-                </a>
-              </div>
-            </div>
+            <TempleProvider>
+              <Services />
+            </TempleProvider>
           </div>
         </section>
         <section id="programs" className="wrap split">
@@ -190,7 +153,7 @@ export default function Home() {
               Call <a href="tel:+19166895000">(916) 689-5000</a> to confirm
               visiting hours.
             </p>
-            {temples.map(([name, address]) => (
+            {temples.map(({ name, address }) => (
               <a
                 key={name}
                 className="location"
