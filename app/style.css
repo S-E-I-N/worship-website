@@ -314,6 +314,7 @@ p {
   stroke-width: 1.7;
 }
 .arch {
+  --trim: #a44b32;
   width: min(88%, max(400px, 55svh));
   justify-self: center;
   position: relative;
@@ -321,16 +322,30 @@ p {
   border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
   box-shadow:
     0 0 0 7px var(--paper),
-    0 0 0 8px var(--gold),
+    0 0 0 8px var(--trim),
+    0 0 0 13px var(--paper),
     0 16px 36px rgba(99, 48, 12, 0.1);
 }
-/* The trim shares the semicircle's center at 40% of the frame height. */
+/* The ivory backing and petals share the arch's center at 40% of its height. */
+.arch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+  width: 126%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--paper) 93%, transparent);
+  pointer-events: none;
+}
 .arch-trim {
   position: absolute;
   width: 116%;
   left: -8%;
   bottom: 60%;
-  color: #cc984c;
+  color: var(--trim);
+  stroke-width: 2.6;
 }
 .arch img {
   height: 100%;

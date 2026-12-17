@@ -34,6 +34,8 @@
 }
 .hero-patterns::before,
 .hero-patterns::after,
+#services::after,
+.giving::after,
 #visit::after,
 .editor-banner::after,
 .site-info::before,
@@ -47,35 +49,36 @@
   opacity: 0.29;
 }
 .hero-patterns::before {
-  width: min(58vw, 940px);
-  right: -12vw;
-  top: -13vw;
+  width: min(66vw, 1040px);
+  right: max(-16vw, -252px);
+  top: max(-17vw, -268px);
 }
 .hero-patterns::after {
-  width: min(36vw, 650px);
-  left: -18vw;
-  top: 24vw;
+  width: min(44vw, 720px);
+  left: max(-22vw, -360px);
+  top: min(20vw, 330px);
 }
 #services::before,
 .giving::before {
   background: url("/jali.svg") center top / 88px auto;
   opacity: 0.34;
-  mask-image: linear-gradient(
-    90deg,
-    black,
-    transparent 51%,
-    transparent 89%,
-    #0009
-  );
+  mask-image: linear-gradient(90deg, black, transparent 51%);
+}
+#services::after {
+  width: min(38vw, 620px);
+  top: max(-15vw, -245px);
+  right: max(-19vw, -310px);
+  opacity: 0.23;
 }
 .giving::before {
-  mask-image: linear-gradient(
-    90deg,
-    black,
-    transparent 26%,
-    transparent 74%,
-    black
-  );
+  mask-image: linear-gradient(90deg, transparent 74%, black);
+}
+.giving::after {
+  width: min(42vw, 640px);
+  top: 50%;
+  translate: 0 -50%;
+  left: max(-20vw, -305px);
+  opacity: 0.26;
 }
 #visit::before,
 .editor-banner::before {
@@ -107,6 +110,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-patterns::before,
     .hero-patterns::after,
+    #services::after,
+    .giving::after,
     #visit::after,
     .editor-banner::after,
     .site-info::before,
@@ -115,6 +120,7 @@
       animation-timeline: scroll(root block);
     }
     .hero-patterns::after,
+    .giving::after,
     .special::before {
       animation-direction: reverse;
     }
@@ -288,26 +294,38 @@
 }
 @media (max-width: 850px) {
   .hero-patterns::before {
-    right: -32vw;
-    top: -26vw;
-    width: 72vw;
+    right: -38vw;
+    top: -32vw;
+    width: 84vw;
   }
   .hero-patterns::after {
-    left: -30vw;
-    top: 410px;
-    width: 66vw;
+    left: -36vw;
+    top: 390px;
+    width: 78vw;
   }
   .hero-patterns {
+    max-height: calc(390px + 78vw);
     mask-image: linear-gradient(
       90deg,
       black,
-      transparent 36%,
-      transparent 57%,
+      transparent 30%,
+      transparent 64%,
       black
     );
   }
   #services::before {
     mask-image: linear-gradient(0deg, black, transparent 49%);
+  }
+  #services::after {
+    width: 58vw;
+    right: -31vw;
+    top: -28vw;
+  }
+  .giving::after {
+    width: min(68vw, 380px);
+    left: max(-44vw, -246px);
+    top: 90%;
+    opacity: 0.21;
   }
   #visit::before {
     background-size: 70px auto;
