@@ -1,4 +1,4 @@
-import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 
