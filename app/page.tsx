@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUp, MapPin } from "lucide-react";
+import { readEdition } from "./store";
 import Navigation from "./nav";
 import { Programs, VisitSummary } from "./programs";
 import Services from "./services";
@@ -49,13 +50,23 @@ function ArchTrim() {
   );
 }
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ temple?: string }>;
+}) {
+  const { temple } = await searchParams;
+  const { published } = readEdition();
   return (
     <div id="home">
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <TempleProvider>
+      <TempleProvider
+        sites={published}
+        initialId={temple}
+        timestamp={Date.now()}
+      >
         <Navigation />
         <main id="main">
           <section className="hero wrap" data-enter="">

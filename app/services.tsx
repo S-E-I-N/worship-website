@@ -2,13 +2,8 @@
 
 import { ArrowRight, ArrowUpRight, Phone, X } from "lucide-react";
 import { useRef, useState } from "react";
-import {
-  office,
-  priceLabel,
-  sampleTimes,
-  services,
-  type Service,
-} from "./preview";
+import { priceLabel, sampleTimes, services, type Service } from "./preview";
+import { closureOn, phoneLink } from "./calendar";
 import { TemplePicker, useTemple } from "./temple";
 
 export default function Services() {
@@ -68,7 +63,7 @@ export default function Services() {
         })}
       </div>
       <div className="actions">
-        <a className="link" href={office.href}>
+        <a className="link" href={phoneLink(temple)}>
           <Phone size={17} /> Call the temple
         </a>
         <a
@@ -83,10 +78,15 @@ export default function Services() {
 }
 
 function BookingPreview({ service }: { service: Service }) {
-  const { temple } = useTemple();
+  const { temple, now } = useTemple();
+  const block = closureOn(temple, now.plus({ days: 1 }));
   const dialog = useRef<HTMLDialogElement>(null);
   const [time, setTime] = useState("");
   const titleId = "preview-" + service.id;
+  if (block?.blockAppointments)
+    return (
+      <p className="closed-note">No appointments tomorrow · {block.name}</p>
+    );
 
   return (
     <>

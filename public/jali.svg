@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 128" fill="none" stroke="#b97b2e" stroke-width=".95">
+  <path d="M0 0Q0 40 50 64Q100 40 100 0M0 128Q0 88 50 64Q100 88 100 128M0 64Q50 40 50 0Q50 40 100 64Q50 88 50 128Q50 88 0 64Z"/>
+  <g id="flower">
+    <path d="M50 22Q35 45 50 55Q65 45 50 22ZM50 55Q32 56 27 37Q38 39 42 44M50 55Q68 56 73 37Q62 39 58 44"/>
+    <circle cx="50" cy="39" r="2"/>
+  </g>
+  <use href="#flower" transform="rotate(180 50 64)"/>
+  <path d="M25 50l8 14-8 14-8-14ZM75 50l8 14-8 14-8-14Z"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -260 520 520" fill="none" stroke="#b17120" stroke-width="1.2" stroke-linejoin="round">
+  <defs>
+    <g id="leaf">
+      <path d="M0 -42C-50 -78 -19 -111 0 -135C19 -111 50 -78 0 -42ZM0 -57Q-31 -87 0 -119Q31 -87 0 -57Z"/>
+      <path d="M0 -67Q-11 -82 0 -99Q11 -82 0 -67Z" fill="#b17120"/>
+      <circle cy="-108" r="2"/>
+    </g>
+    <g id="bud">
+      <path d="M-19 -149Q-30 -178 0 -221Q30 -178 19 -149M-13 -151Q-18 -173 0 -208Q18 -173 13 -151"/>
+      <path d="M0 -154Q-15 -174 0 -194Q15 -174 0 -154Z"/>
+      <circle cy="-173" r="3" fill="#b17120"/>
+      <circle cy="-228" r="2.5"/>
+      <path d="M0 -237l-3 -7 3 -8 3 8Z" fill="#b17120"/>
+    </g>
+    <g id="wedge">
+      <use href="#leaf"/>
+      <use href="#bud"/>
+      <use href="#bud" transform="rotate(15)"/>
+      <g transform="rotate(15)">
+        <path d="M-21 -101Q-23 -124 0 -143Q23 -124 21 -101M-14 -112Q-12 -122 0 -133Q12 -122 14 -112"/>
+        <circle cy="-118" r="3" fill="#b17120"/>
+      </g>
+      <g transform="rotate(7.5)">
+        <path d="M-16 -192C-7 -212 -22 -220 0 -237C22 -220 7 -212 16 -192M0 -227Q-8 -214 0 -204Q8 -214 0 -227Z"/>
+        <path d="M0 -150Q-10 -180 0 -195Q10 -180 0 -150Z"/>
+      </g>
+    </g>
+    <g id="quarter">
+      <use href="#wedge"/>
+      <use href="#wedge" transform="rotate(30)"/>
+      <use href="#wedge" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <circle r="27" stroke-dasharray="1 4" stroke-width="8"/>
+  <circle r="36"/><circle r="40"/>
+  <circle r="139"/><circle r="147"/>
+  <circle r="143" stroke-dasharray="2 7" stroke-width="3"/>
+  <circle r="228" stroke-dasharray="2 6"/>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/>
+  <use href="#quarter" transform="rotate(270)"/>
+</svg>
