@@ -1,9 +1,16 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Phone, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  X,
+} from "lucide-react";
 import { useRef, useState } from "react";
 import { priceLabel, sampleTimes, services, type Service } from "./preview";
-import { closureOn, phoneLink } from "./calendar";
+import { closureOn, dateLabel, localDay, phoneLink } from "./calendar";
 import { TemplePicker, useTemple } from "./temple";
 
 export default function Services() {
@@ -79,29 +86,54 @@ export default function Services() {
 
 function BookingPreview({ service }: { service: Service }) {
   const { temple, now } = useTemple();
-  const block = closureOn(temple, now.plus({ days: 1 }));
   const dialog = useRef<HTMLDialogElement>(null);
+  const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const titleId = "preview-" + service.id;
-  if (block?.blockAppointments)
-    return (
-      <p className="closed-note">No appointments tomorrow · {block.name}</p>
-    );
+  const today = now.startOf("day");
+  const day = localDay(date);
+  const closure = closureOn(temple, day);
+  const validDay = day.isValid && day >= today;
+  const slots =
+    validDay && !closure?.blockAppointments
+      ? sampleTimes
+          .map((clock) => localDay(date + "T" + clock))
+          .filter((slot) => slot > now)
+          .map((slot) => slot.toFormat("h:mm a"))
+      : [];
+
+  function chooseDate(value: string) {
+    setDate(value);
+    setTime("");
+  }
+
+  const selected = slots.includes(time);
+  let message = "Select a time to preview your visit.";
+  if (!validDay) {
+    message = "Choose today or a future date.";
+  } else if (closure?.blockAppointments) {
+    message = "No appointments · " + closure.name;
+  } else if (!slots.length) {
+    message = "No times left today. Choose another date.";
+  } else if (selected) {
+    message = service.approval
+      ? "This request would need provider approval."
+      : "This visit would confirm instantly.";
+  }
 
   return (
     <>
       <button
         className="pill"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          chooseDate(today.plus({ days: 1 }).toISODate()!);
+          dialog.current?.showModal();
+        }}
       >
         Preview booking <ArrowRight size={17} />
       </button>
-      <dialog
-        ref={dialog}
-        aria-labelledby={titleId}
-        onClose={() => setTime("")}
-      >
+      <dialog ref={dialog} aria-labelledby={titleId}>
         <div className="booking-head">
           Booking preview
           <button
@@ -123,29 +155,62 @@ function BookingPreview({ service }: { service: Service }) {
           </span>
           <strong>{priceLabel(service)}</strong>
         </div>
-        <fieldset>
-          <legend>Tomorrow · Pacific time</legend>
-          <div className="slots">
-            {sampleTimes.map((slot) => (
-              <label key={slot}>
-                <input
-                  type="radio"
-                  name={titleId}
-                  value={slot}
-                  checked={slot === time}
-                  onChange={() => setTime(slot)}
-                />
-                {slot}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <label className="date-label" htmlFor={titleId + "-date"}>
+          Appointment date
+        </label>
+        <div className="date-picker">
+          <button
+            aria-label="Previous day"
+            disabled={!validDay || day <= today}
+            onClick={() => chooseDate(day.minus({ days: 1 }).toISODate()!)}
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <input
+            id={titleId + "-date"}
+            type="date"
+            min={today.toISODate()!}
+            value={date}
+            onChange={(event) => chooseDate(event.target.value)}
+          />
+          <button
+            aria-label="Next day"
+            onClick={() =>
+              chooseDate(
+                (validDay ? day.plus({ days: 1 }) : today).toISODate()!,
+              )
+            }
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+        {slots.length > 0 && (
+          <fieldset>
+            <legend>Available times · Pacific time</legend>
+            <div className="slots">
+              {slots.map((slot) => (
+                <label key={slot}>
+                  <input
+                    type="radio"
+                    name={titleId}
+                    value={slot}
+                    checked={slot === time}
+                    onChange={() => setTime(slot)}
+                  />
+                  {slot}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <p role="status">
-          {time &&
-            (service.approval
-              ? "A " + time + " request would need provider approval. "
-              : "The " + time + " visit would confirm instantly. ")}
-          These are placeholders. No appointment will be made.
+          {selected && (
+            <strong>
+              {dateLabel(date)} · {time} PT
+            </strong>
+          )}
+          {message}
+          <span>Placeholder times. No appointment will be made.</span>
         </p>
         <button className="pill" onClick={() => dialog.current?.close()}>
           Done

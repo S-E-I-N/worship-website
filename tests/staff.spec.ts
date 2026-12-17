@@ -83,8 +83,20 @@ test("Staff can save, review, publish, then see a holiday, closure and expiring 
   await visitor.getByRole("link", { name: "Private services" }).click();
   const puja = visitor.locator("details").filter({ hasText: "Personal puja" });
   await puja.locator("summary").click();
-  await expect(puja).toContainText("No appointments tomorrow");
-  await expect(puja.getByRole("button")).toHaveCount(0);
+  await puja.getByRole("button", { name: "Preview booking" }).click();
+  const booking = visitor.getByRole("dialog");
+  await expect(booking.getByLabel("Appointment date")).toHaveValue(
+    "2030-12-25",
+  );
+  await expect(booking.getByRole("status")).toContainText("No appointments");
+  await expect(booking.getByRole("radio")).toHaveCount(0);
+  await booking.getByRole("button", { name: "Next day" }).click();
+  await booking.getByText("1:30 PM", { exact: true }).click();
+  await expect(booking.getByRole("status")).toContainText("Thu, Dec 26, 2030");
+  await booking.getByRole("button", { name: "Previous day" }).click();
+  await expect(booking.getByRole("radio")).toHaveCount(0);
+  await expect(booking.getByRole("status")).not.toContainText("1:30 PM");
+  await booking.getByRole("button", { name: "Done" }).click();
   await visitor.clock.pauseAt(
     localDay("2030-12-31").set({ hour: 23, minute: 59, second: 50 }).toJSDate(),
   );

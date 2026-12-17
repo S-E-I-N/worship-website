@@ -1,7 +1,7 @@
 import type { Temple } from "./schema";
 
 // Design fixtures only. IDs match the service inventory in PR #19.
-export const sampleTimes = ["10:00 AM", "1:30 PM", "4:00 PM"];
+export const sampleTimes = ["10:00", "13:30", "16:00"];
 
 export type Service = {
   id: string;

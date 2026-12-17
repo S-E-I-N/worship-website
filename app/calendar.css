@@ -1,6 +1,7 @@
-/* Quiet gold patterns frame the existing portrait and the open edges of the page. */
+/* Keep the lattice and edge fades still as the circular ornaments turn. */
 #main,
 #services,
+.giving,
 #visit,
 .site-info,
 .special,
@@ -9,11 +10,10 @@
   isolation: isolate;
   overflow: clip;
 }
-#main::before,
+.hero-patterns,
 #services::before,
+.giving::before,
 #visit::before,
-.site-info::before,
-.special::before,
 .editor-banner::before {
   content: "";
   position: absolute;
@@ -21,11 +21,9 @@
   pointer-events: none;
   inset: 0;
 }
-#main::before {
-  background:
-    url("/mandala.svg") right -12vw top -13vw / min(58vw, 940px) auto no-repeat,
-    url("/mandala.svg") left -18vw top 24vw / min(36vw, 650px) auto no-repeat;
-  opacity: 0.18;
+.hero-patterns {
+  max-height: max(76vw, 900px);
+  overflow: clip;
   mask-image: linear-gradient(
     90deg,
     black,
@@ -34,9 +32,34 @@
     black 78%
   );
 }
-#services::before {
+.hero-patterns::before,
+.hero-patterns::after,
+#visit::after,
+.editor-banner::after,
+.site-info::before,
+.special::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: url("/mandala.svg") center / contain no-repeat;
+  opacity: 0.29;
+}
+.hero-patterns::before {
+  width: min(58vw, 940px);
+  right: -12vw;
+  top: -13vw;
+}
+.hero-patterns::after {
+  width: min(36vw, 650px);
+  left: -18vw;
+  top: 24vw;
+}
+#services::before,
+.giving::before {
   background: url("/jali.svg") center top / 88px auto;
-  opacity: 0.23;
+  opacity: 0.34;
   mask-image: linear-gradient(
     90deg,
     black,
@@ -45,12 +68,19 @@
     #0009
   );
 }
+.giving::before {
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 26%,
+    transparent 74%,
+    black
+  );
+}
 #visit::before,
 .editor-banner::before {
-  background:
-    url("/mandala.svg") right -14vw bottom -19vw / 52vw auto no-repeat,
-    url("/jali.svg") left top / 88px auto;
-  opacity: 0.22;
+  background: url("/jali.svg") left top / 88px auto;
+  opacity: 0.32;
   mask-image: linear-gradient(
     90deg,
     black,
@@ -58,6 +88,37 @@
     transparent 62%,
     black
   );
+}
+#visit::after,
+.editor-banner::after {
+  width: 52vw;
+  right: -14vw;
+  bottom: -19vw;
+}
+@keyframes turn-mandala {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(145deg);
+  }
+}
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-patterns::before,
+    .hero-patterns::after,
+    #visit::after,
+    .editor-banner::after,
+    .site-info::before,
+    .special::before {
+      animation: turn-mandala auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    .hero-patterns::after,
+    .special::before {
+      animation-direction: reverse;
+    }
+  }
 }
 .location-links {
   min-width: 0;
@@ -80,9 +141,11 @@
   overflow-wrap: anywhere;
 }
 .site-info::before {
-  mask-image: linear-gradient(90deg, transparent 45%, black);
-  background: url("/mandala.svg") right -12vw center/min(60vw, 740px) auto no-repeat;
-  opacity: 0.24;
+  top: 50%;
+  translate: 0 -50%;
+  right: -12vw;
+  width: min(60vw, 740px);
+  opacity: 0.32;
 }
 .site-info h1 {
   max-width: 17ch;
@@ -128,8 +191,10 @@
   overflow-wrap: anywhere;
 }
 .special::before {
-  background: url("/mandala.svg") right -105px top -120px/270px auto no-repeat;
-  opacity: 0.19;
+  width: 270px;
+  right: -105px;
+  top: -120px;
+  opacity: 0.26;
 }
 .special h3,
 .flyer h3 {
@@ -222,13 +287,17 @@
   }
 }
 @media (max-width: 850px) {
-  #main::before {
-    background-position:
-      right -32vw top -26vw,
-      left -30vw top 410px;
-    background-size:
-      72vw auto,
-      66vw auto;
+  .hero-patterns::before {
+    right: -32vw;
+    top: -26vw;
+    width: 72vw;
+  }
+  .hero-patterns::after {
+    left: -30vw;
+    top: 410px;
+    width: 66vw;
+  }
+  .hero-patterns {
     mask-image: linear-gradient(
       90deg,
       black,
@@ -241,9 +310,10 @@
     mask-image: linear-gradient(0deg, black, transparent 49%);
   }
   #visit::before {
-    background-size:
-      86vw auto,
-      70px auto;
+    background-size: 70px auto;
+  }
+  #visit::after {
+    width: 86vw;
   }
 }
 @media (max-width: 600px) {

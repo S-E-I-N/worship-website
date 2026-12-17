@@ -479,6 +479,7 @@ body:has(dialog[open]) {
 dialog {
   color: var(--ink);
   width: min(92%, 480px);
+  max-height: calc(100dvh - 24px);
   max-width: none;
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid var(--rule);
@@ -504,27 +505,72 @@ dialog h3 {
   font-size: clamp(32px, 6vw, 42px);
 }
 .terms dialog p {
-  margin: 16px 0;
+  margin: 12px 0;
+  line-height: 1.45;
 }
 .terms dialog [role="status"] {
-  min-height: 4.95em;
+  min-height: 4.4em;
+}
+.terms dialog [role="status"] strong {
+  display: block;
+  color: var(--wine);
+}
+.terms dialog [role="status"] span {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
 }
 .booking-total {
   border-block: 1px solid var(--rule);
-  padding-block: 16px;
+  padding-block: 12px;
   gap: 8px;
   color: var(--wine);
 }
+.date-label {
+  display: block;
+  margin-top: 16px;
+}
+.date-picker {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--wine);
+}
+.date-picker input {
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: 550;
+  border: none;
+  border-inline: 1px solid var(--rule);
+  padding-inline: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+.date-picker button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 7px;
+}
+.date-picker button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 fieldset {
   padding: 0;
-  margin: 24px 0 0;
+  margin: 16px 0 0;
   border: none;
   min-width: 0;
 }
-legend {
+legend,
+.date-label {
   padding: 0;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 .slots {
   display: flex;
@@ -536,7 +582,7 @@ legend {
   position: relative;
   display: grid;
   place-items: center;
-  flex: 1 1 85px;
+  flex: 1 1 76px;
   min-height: 44px;
   border: 1px solid var(--gold);
   border-radius: 8px;
@@ -551,7 +597,8 @@ legend {
   outline: 3px solid #ad4e16;
   outline-offset: 2px;
 }
-.slots label:hover {
+.slots label:hover,
+.date-picker button:enabled:hover {
   background: #f9efde;
 }
 .slots label:has(:checked) {
@@ -596,6 +643,52 @@ li span:last-child {
 }
 li span:last-child {
   text-align: right;
+}
+blockquote {
+  margin: 0;
+  font: 550 clamp(31px, 3vw, 46px) / 1.15 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--wine);
+  text-wrap: balance;
+}
+#about {
+  border-top: 1px solid var(--rule);
+}
+#about p {
+  margin-bottom: 10px;
+}
+#about .link {
+  width: fit-content;
+}
+#about blockquote {
+  padding-left: clamp(20px, 3vw, 52px);
+  border-left: 2px solid var(--gold);
+}
+.giving {
+  text-align: center;
+  padding-block: clamp(48px, 5.5vw, 84px);
+  background: #f9efde;
+  border-bottom: 1px solid var(--rule);
+}
+.giving .ornament {
+  justify-content: center;
+}
+.giving blockquote {
+  max-width: 33ch;
+  margin: 20px auto;
+}
+.giving p {
+  margin: 0 auto 24px;
+  font-size: 16px;
+  text-wrap: balance;
+  max-width: 70ch;
+}
+.giving p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.giving .pill {
+  display: inline-flex;
 }
 #visit {
   --rule: #985356;
