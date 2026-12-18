@@ -17,6 +17,9 @@ for (const [width, height] of [
       /today|tomorrow/,
     );
     await expect(page.locator("h1")).toContainText("Hindu Temple");
+    await expect(page.locator(".hero .nonprofit")).toHaveText(
+      "A tax-exempt 501(c)(3) nonprofit",
+    );
     await page
       .locator(".arch img")
       .evaluate((img: HTMLImageElement) => img.decode());
@@ -57,7 +60,9 @@ test("About and giving retain the temple's words and original links", async ({
   );
   const giving = page.locator(".giving");
   await expect(giving.locator("blockquote")).toContainText("We make a living");
-  await expect(giving).toContainText("tax-exempt 501(c)(3) nonprofit");
+  await expect(giving).toContainText(
+    "Hari Om Hindu Temple is a tax-exempt 501(c)(3) nonprofit.",
+  );
   await expect(giving.getByRole("link", { name: /Donate/ })).toHaveAttribute(
     "href",
     "https://hariomhindutemple.org/donation/",
@@ -69,10 +74,25 @@ test("Mandala rotation follows scroll in both directions and respects reduced mo
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(process.env.TEST_URL || "http://localhost:3148");
+  const patterns = page.locator(".hero-patterns");
+  await expect(patterns).toHaveCSS("mask-image", "none");
+  const wheels = await patterns.evaluate((el) =>
+    ["::before", "::after"].map((side) => {
+      const style = getComputedStyle(el, side);
+      return {
+        opacity: style.opacity,
+        mask: style.maskImage,
+        width: parseFloat(style.width),
+      };
+    }),
+  );
+  for (const wheel of wheels) {
+    expect(wheel.opacity).toBe("1");
+    expect(wheel.mask).toBe("none");
+    expect(wheel.width).toBeGreaterThan(400);
+  }
   const rotation = () =>
-    page
-      .locator(".hero-patterns")
-      .evaluate((el) => getComputedStyle(el, "::before").transform);
+    patterns.evaluate((el) => getComputedStyle(el, "::before").transform);
   await expect.poll(rotation).not.toBe("none");
   const start = await rotation();
   await page.evaluate(() => window.scrollTo(0, 300));

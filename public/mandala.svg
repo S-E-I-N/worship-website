@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -260 520 520" fill="none" stroke="#b17120" stroke-width="1.5" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -260 520 520" fill="none" stroke="#b17120" stroke-width="1.2" stroke-linejoin="round">
   <style>
     /* Keep the petal outlines legible at small rendered sizes. */
-    @media (max-width: 240px) { svg { stroke-width: 2.2; } }
-    @media (max-width: 145px) { svg { stroke-width: 3; } }
     @media (max-width: 85px) { svg { stroke-width: 4; } }
   </style>
   <defs>

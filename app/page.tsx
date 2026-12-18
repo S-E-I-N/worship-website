@@ -69,8 +69,8 @@ export default async function Home({
       >
         <Navigation />
         <main id="main">
+          <div className="hero-patterns" aria-hidden="true" />
           <section className="hero wrap" data-enter="">
-            <div className="hero-patterns" aria-hidden="true" />
             <div className="intro">
               <Lotus />
               <h1>
@@ -78,6 +78,7 @@ export default async function Home({
                 <br />
                 Hindu Temple
               </h1>
+              <p className="nonprofit">A tax-exempt 501(c)(3) nonprofit</p>
               <p>
                 Join us for daily arti, weekly gatherings and Hindu ceremonies
                 in Sacramento and Williams, California.
@@ -146,10 +147,8 @@ export default async function Home({
                 give.”
               </blockquote>
               <p>
-                <a href="https://hariomhindutemple.org/">
-                  Hari Om Hindu Temple
-                </a>{" "}
-                describes itself as a tax-exempt 501(c)(3) nonprofit.
+                Hari Om Hindu Temple is{" "}
+                <span>a tax-exempt 501(c)(3) nonprofit.</span>
               </p>
               <a
                 className="pill"
