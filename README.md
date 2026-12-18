@@ -21,7 +21,9 @@ Design preview for [service details (#1)](https://github.com/S-E-I-N/worship-web
 
 All times use America/Los_Angeles. An earlier end time rolls into the next day, including midnight. During the spring transition, a recurring time that does not exist is skipped. During the fall transition, a repeated time runs once at its first occurrence. An open visitor page checks for date changes and expired flyers every 15 seconds and when the tab becomes visible.
 
-The local server initializes `.temple-preview/calendar.json` once from [app/seed.ts](app/seed.ts). Back up this file before a demo if you need to roll back published changes. Restore a backup while the server is stopped. Keep the key and calendar out of Git. The optional `TEMPLE_STAFF_KEY` and `TEMPLE_DATA_DIR` settings override the local defaults. Tests use a separate temporary directory and key.
+The [Netlify preview](https://hariommandir.netlify.app/) reads its placeholder schedule from [app/seed.ts](app/seed.ts). Visitor pages work without a writable disk. Keep the staff key local. Changes made in the local editor stay on that machine.
+
+The first local save creates `.temple-preview/calendar.json`. Back up this file before a demo if you need to roll back published changes. Restore a backup while the server is stopped. Keep the key and calendar out of Git. The optional `TEMPLE_STAFF_KEY` and `TEMPLE_DATA_DIR` settings override the local defaults. Tests use a separate temporary directory and key.
 
 This preview uses one server, a writable disk and a shared local staff key. A production rollout needs individual staff accounts, durable shared storage, approved details and a connection to the real appointment system. The editor has no access to the existing temple website.
 

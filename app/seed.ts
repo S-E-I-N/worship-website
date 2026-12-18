@@ -108,7 +108,7 @@ export function initialSchedule(): Temple[] {
       phone: "(916) 689-5000",
       programs: offerings,
       closures: [],
-      // Set the example once, when the local preview is first initialized.
+      // Keep the example upcoming until the first local calendar save.
       events:
         site.id === "la-mancha"
           ? [

@@ -14,21 +14,15 @@ const folder =
   process.env.TEMPLE_DATA_DIR || join(process.cwd(), ".temple-preview");
 const file = join(folder, "calendar.json");
 
-// Single-server preview. Keep the draft and key out of public assets and browser bundles.
+// Visitor requests must also work on read-only hosts such as Netlify.
 export function readEdition(): Edition {
-  if (!existsSync(file)) {
-    mkdirSync(folder, { recursive: true });
-    const initial = { published: initialSchedule(), draft: null, revision: 0 };
-    try {
-      writeFileSync(file, JSON.stringify(initial), { flag: "wx", mode: 0o600 });
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-    }
-  }
+  if (!existsSync(file))
+    return { published: initialSchedule(), draft: null, revision: 0 };
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
 export function saveEdition(edition: Edition) {
+  mkdirSync(folder, { recursive: true });
   const temporary = join(folder, randomUUID() + ".tmp");
   writeFileSync(temporary, JSON.stringify(edition), { mode: 0o600 });
   renameSync(temporary, file);
