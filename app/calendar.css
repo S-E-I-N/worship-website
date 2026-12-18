@@ -1,4 +1,4 @@
-/* Only the stationary lattice uses a fade. The mandalas rotate at full opacity. */
+/* Only the stationary lattice uses a fade. Keep the mandalas evenly tinted. */
 #main,
 #services,
 .giving,
@@ -39,6 +39,7 @@
   pointer-events: none;
   aspect-ratio: 1;
   background: url("/mandala.svg") center / contain no-repeat;
+  opacity: 0.65;
 }
 .hero-patterns::before {
   width: min(66vw, 1040px);
@@ -82,7 +83,7 @@
   right: -14vw;
   bottom: -19vw;
 }
-/* Protect lettering where full-strength gold lines pass behind it. */
+/* Protect lettering where gold lines pass behind it. */
 .intro {
   --text-edge: var(--paper);
 }

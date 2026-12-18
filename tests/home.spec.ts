@@ -80,14 +80,16 @@ test("Mandala rotation follows scroll in both directions and respects reduced mo
     ["::before", "::after"].map((side) => {
       const style = getComputedStyle(el, side);
       return {
-        opacity: style.opacity,
+        opacity: Number(style.opacity),
         mask: style.maskImage,
         width: parseFloat(style.width),
       };
     }),
   );
   for (const wheel of wheels) {
-    expect(wheel.opacity).toBe("1");
+    expect(wheel.opacity).toBeGreaterThan(0);
+    expect(wheel.opacity).toBeLessThan(1);
+    expect(wheel.opacity).toBe(wheels[0].opacity);
     expect(wheel.mask).toBe("none");
     expect(wheel.width).toBeGreaterThan(400);
   }

@@ -330,25 +330,9 @@ p {
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
-  box-shadow:
-    0 0 0 7px var(--paper),
-    0 0 0 8px var(--trim),
-    0 0 0 13px var(--paper),
-    0 16px 36px rgba(99, 48, 12, 0.1);
-}
-/* The ivory backing and petals share the arch's center at 40% of its height. */
-.arch::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 40%;
-  translate: -50% -50%;
-  width: 118%;
-  aspect-ratio: 1;
-  background: var(--paper);
-  border-radius: 50%;
-  pointer-events: none;
+  outline: 1px solid var(--trim);
+  outline-offset: 7px;
+  box-shadow: 0 16px 36px rgba(99, 48, 12, 0.1);
 }
 .arch-trim {
   position: absolute;
