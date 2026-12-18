@@ -1,0 +1,18 @@
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/dm-sans";
+import "./style.css";
+
+export const metadata = {
+  title: "Hari Om Hindu Temple | Sacramento & Williams",
+  description:
+    "Plan a visit to Hari Om Hindu Temple in Northern California. Find daily arti times, weekly programs, services and directions.",
+  other: { "page-type": "place", "site-kind": "other", "page-kind": "place" },
+};
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-type="place">
+      <body>{children}</body>
+    </html>
+  );
+}
