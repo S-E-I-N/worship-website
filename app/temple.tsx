@@ -118,7 +118,7 @@ export function Locations() {
   const { temple, temples, selectTemple, now } = useTemple();
   return (
     <section id="visit">
-      <div className="wrap">
+      <div className="wrap glass">
         <div className="visit-heading">
           <h2>Plan a visit</h2>
           <a className="link" href={phoneLink(temple)}>

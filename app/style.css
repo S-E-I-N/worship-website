@@ -21,6 +21,73 @@ body {
   width: min(86%, 1220px);
   margin: auto;
 }
+/* Keep the frost behind the copy, leaving the photographs and trim clear. */
+.glass {
+  --gutter: min(2.6vw, 38px);
+  --bleed: var(--gutter);
+  position: relative;
+  isolation: isolate;
+}
+.split.glass {
+  --bleed: calc(var(--gutter) - var(--section-space));
+}
+.glass::before,
+.special::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper);
+}
+.glass::before {
+  inset: calc(-1 * var(--bleed)) calc(-1 * var(--gutter));
+  border: 1px solid rgb(173 112 45 / 26%);
+  border-radius: clamp(16px, 1.6vw, 24px);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 80%),
+    0 12px 36px rgb(92 47 9 / 6%);
+}
+.special::after {
+  inset: 0;
+  background: #f9efde;
+}
+:is(#visit, .editor-banner) .glass::before {
+  background: #671d22;
+  border-color: rgb(255 217 156 / 36%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 232 200 / 16%),
+    0 12px 36px rgb(43 3 10 / 15%);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass::before,
+  .special::after,
+  header,
+  footer,
+  .site-links,
+  .staff :is(.toolbar, .edit-state) {
+    background: linear-gradient(
+      125deg,
+      rgb(255 255 255 / 58%),
+      rgb(255 247 228 / 38%)
+    );
+    -webkit-backdrop-filter: blur(3px) saturate(115%);
+    backdrop-filter: blur(3px) saturate(115%);
+  }
+  :is(#visit, .editor-banner) .glass::before {
+    background: linear-gradient(
+      125deg,
+      rgb(143 55 55 / 54%),
+      rgb(88 18 27 / 64%)
+    );
+  }
+  .special::after {
+    background: rgb(255 246 224 / 50%);
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+  }
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -84,7 +151,7 @@ footer .wrap {
   justify-content: space-between;
 }
 .temple-bar {
-  background: #671d22;
+  background: rgb(94 19 26 / 96%);
   color: var(--paper);
   font-size: 14px;
 }
@@ -354,7 +421,8 @@ img {
 }
 .split,
 #visit {
-  padding-block: clamp(72px, 7.5vw, 110px);
+  --section-space: clamp(72px, 7.5vw, 110px);
+  padding-block: var(--section-space);
 }
 #services {
   background: #f9efde;
@@ -498,6 +566,16 @@ dialog {
 }
 dialog::backdrop {
   background: rgb(48 22 17 / 55%);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  dialog {
+    background: rgb(255 251 243 / 86%);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 18px 56px rgb(57 21 11 / 22%);
+  }
 }
 .booking-head,
 .booking-total {
@@ -661,9 +739,6 @@ blockquote {
   color: var(--wine);
   text-wrap: balance;
 }
-#about {
-  border-top: 1px solid var(--rule);
-}
 #about p {
   margin-bottom: 10px;
 }
@@ -682,6 +757,9 @@ blockquote {
 }
 .giving .ornament {
   justify-content: center;
+}
+.giving .wrap {
+  max-width: 820px;
 }
 .giving blockquote {
   max-width: 33ch;
@@ -848,7 +926,9 @@ footer .wrap {
     left: 0;
     right: 0;
     padding: 16px 5% 24px;
-    background: var(--paper);
+    background: rgb(255 251 243 / 94%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border-block: 1px solid var(--rule);
     box-shadow: 0 12px 18px rgba(75, 31, 15, 0.08);
     gap: 6px;
@@ -862,6 +942,17 @@ footer .wrap {
   }
 }
 @media (max-width: 850px) {
+  .glass {
+    --gutter: 4vw;
+    --bleed: 22px;
+  }
+  .glass.wrap {
+    width: 86%;
+  }
+  .intro,
+  .offerings {
+    margin-inline: 2vw;
+  }
   .hero,
   .split,
   #programs,
@@ -869,7 +960,8 @@ footer .wrap {
     grid-template-columns: 1fr;
     gap: 36px;
     min-height: auto;
-    padding-block: 56px;
+    --section-space: 56px;
+    padding-block: var(--section-space);
   }
   .hero {
     gap: 66px;
@@ -948,8 +1040,8 @@ footer .wrap {
     font-size: 31px;
   }
   .hero {
-    padding-top: 32px;
-    gap: 54px;
+    padding-top: 44px;
+    gap: 68px;
   }
   .ornament svg {
     width: 40px;

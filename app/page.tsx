@@ -71,7 +71,7 @@ export default async function Home({
         <main id="main">
           <div className="hero-patterns" aria-hidden="true" />
           <section className="hero wrap" data-enter="">
-            <div className="intro">
+            <div className="intro glass">
               <Lotus />
               <h1>
                 Hari Om
@@ -118,7 +118,7 @@ export default async function Home({
             </div>
           </section>
           <Programs />
-          <section id="about" className="wrap split">
+          <section id="about" className="wrap split glass">
             <div>
               <h2>About the temple</h2>
               <p>
@@ -140,7 +140,7 @@ export default async function Home({
             className="giving"
             aria-label="Support the temple"
           >
-            <div className="wrap">
+            <div className="wrap glass">
               <Lotus />
               <blockquote cite="https://hariomhindutemple.org/">
                 “We make a living of what we get, but we make a life by what we

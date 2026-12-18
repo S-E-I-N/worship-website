@@ -91,7 +91,7 @@ export function Programs({ single = false }: { single?: boolean }) {
     (p) => p.name === "Arti" && p.repeat === "daily",
   );
   return (
-    <section id="programs" className="wrap split">
+    <section id="programs" className="wrap split glass">
       <div>
         <h2>Programs &amp; events</h2>
         {!single && <TemplePicker />}

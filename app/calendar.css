@@ -83,39 +83,6 @@
   right: -14vw;
   bottom: -19vw;
 }
-/* Protect lettering where gold lines pass behind it. */
-.intro {
-  --text-edge: var(--paper);
-}
-.special,
-.site-info,
-.giving {
-  --text-edge: #f9efde;
-}
-#visit,
-.editor-banner {
-  --text-edge: #671d22;
-}
-.intro,
-.special,
-.site-info,
-.giving,
-#visit,
-.editor-banner {
-  text-shadow:
-    -2px 0 var(--text-edge),
-    2px 0 var(--text-edge),
-    0 -2px var(--text-edge),
-    0 2px var(--text-edge),
-    -1px -1px var(--text-edge),
-    1px -1px var(--text-edge),
-    -1px 1px var(--text-edge),
-    1px 1px var(--text-edge);
-}
-.pill,
-.flyer {
-  text-shadow: none;
-}
 @keyframes turn-mandala {
   from {
     transform: rotate(0deg);
@@ -246,7 +213,6 @@
   color: var(--wine);
 }
 .flyer {
-  background: var(--paper);
   text-align: center;
   line-height: 1.55;
   outline: 1px solid var(--gold);

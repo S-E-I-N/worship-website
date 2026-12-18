@@ -20,7 +20,7 @@ export default function Services() {
   );
 
   return (
-    <div className="offerings">
+    <div className="offerings glass">
       <h2>Temple services</h2>
       <TemplePicker />
       <p className="preview-note">

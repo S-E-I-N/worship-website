@@ -10,7 +10,7 @@ export function SiteInfo({ site }: { site: Temple }) {
   const closure = closureOn(site, now);
   return (
     <div className="site-info">
-      <div className="wrap">
+      <div className="wrap glass">
         <span className="place-name">{site.area}</span>
         <h1>{site.name}</h1>
         <p>{site.address}</p>

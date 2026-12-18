@@ -46,6 +46,29 @@ for (const [width, height] of [
   });
 }
 
+test("The text sections have frosted backings and the photo trim stays clear", async ({
+  page,
+}) => {
+  await page.goto(process.env.TEST_URL || "http://localhost:3148");
+  for (const selector of [
+    ".intro",
+    ".offerings",
+    "#programs",
+    "#about",
+    "#visit .wrap",
+    "#giving .wrap",
+  ]) {
+    const frost = await page.locator(selector).evaluate((el) => {
+      const style = getComputedStyle(el, "::before");
+      return [style.backdropFilter, style.pointerEvents];
+    });
+    expect(frost, selector).toEqual([expect.stringContaining("blur("), "none"]);
+  }
+  const arch = page.locator(".arch");
+  await expect(arch).toHaveCSS("backdrop-filter", "none");
+  await expect(arch).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
 test("About and giving retain the temple's words and original links", async ({
   page,
 }) => {

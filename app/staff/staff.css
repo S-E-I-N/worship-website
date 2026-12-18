@@ -33,6 +33,9 @@
 .staff form {
   min-width: 0;
 }
+#edit-calendar {
+  margin-top: 40px;
+}
 .staff .signin h2,
 .entries h2 {
   font-size: clamp(32px, 4vw, 46px);

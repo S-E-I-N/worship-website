@@ -120,7 +120,7 @@ export default function Staff() {
         )}
       </div>
       <div className="editor-banner">
-        <div className="wrap">
+        <div className="wrap glass">
           <span>Hari Om Hindu Temple · Staff</span>
           <h1>{preview ? "Draft preview" : "Temple calendar"}</h1>
           <p>
@@ -130,7 +130,7 @@ export default function Staff() {
         </div>
       </div>
       {!edition ? (
-        <form className="signin wrap" onSubmit={submit}>
+        <form className="signin wrap glass" onSubmit={submit}>
           <h2>Staff access</h2>
           <label>
             Local staff key
@@ -244,7 +244,7 @@ export default function Staff() {
               <Programs single />
             </TempleProvider>
           ) : (
-            <form id="edit-calendar" className="wrap" onSubmit={submit}>
+            <form id="edit-calendar" className="wrap glass" onSubmit={submit}>
               <fieldset disabled={busy}>
                 <Editor
                   site={site}
