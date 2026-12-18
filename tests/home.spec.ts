@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 for (const [width, height] of [
   [1440, 900],
   [1024, 768],
+  [880, 900],
   [820, 1180],
   [768, 1024],
   [390, 844],
@@ -12,6 +13,9 @@ for (const [width, height] of [
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(process.env.TEST_URL || "http://localhost:3148");
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".next-program span")).toHaveText(
+      /today|tomorrow/,
+    );
     await expect(page.locator("h1")).toContainText("Hindu Temple");
     await page
       .locator(".arch img")
@@ -19,8 +23,11 @@ for (const [width, height] of [
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
-    await page.screenshot({ path: testInfo.outputPath("home.png") });
-    if (width <= 850) {
+    await page.screenshot({
+      path: testInfo.outputPath("home.png"),
+      caret: "initial",
+    });
+    if (width <= 960) {
       await page.getByRole("button", { name: "Open menu" }).click();
       await page.keyboard.press("Escape");
       await expect(page.getByRole("navigation")).toBeHidden();

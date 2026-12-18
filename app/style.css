@@ -25,6 +25,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
 a,
 button,
 summary {
@@ -62,8 +69,9 @@ nav,
 .brand,
 .pill,
 .actions,
-.times,
-.times span,
+.temple-bar .wrap,
+.temple-bar a,
+.visit-summary strong,
 .link,
 footer .wrap,
 .directions,
@@ -75,8 +83,39 @@ footer .wrap,
 footer .wrap {
   justify-content: space-between;
 }
+.temple-bar {
+  background: #671d22;
+  color: var(--paper);
+  font-size: 14px;
+}
+.temple-bar .wrap {
+  gap: 24px;
+}
+.temple-bar .temple-picker {
+  color: inherit;
+}
+.temple-bar .site-name {
+  padding-left: 24px;
+  border-left: 1px solid #ae7470;
+}
+.temple-bar a {
+  min-height: 44px;
+  gap: 8px;
+  font-weight: 550;
+}
+.temple-bar a:first-of-type {
+  margin-left: auto;
+}
+.temple-bar svg,
+.temple-bar a:hover {
+  color: #ffdb98;
+}
+.temple-bar :focus-visible {
+  outline: 2px solid #ffdb98;
+  outline-offset: -2px;
+}
 .bar {
-  height: 86px;
+  height: 80px;
 }
 .brand {
   min-height: 44px;
@@ -86,7 +125,9 @@ footer .wrap {
   gap: 12px;
 }
 .brand span {
-  font: 38px/1 Georgia, serif;
+  font:
+    38px/1 Georgia,
+    serif;
   color: #b65012;
 }
 nav {
@@ -162,8 +203,8 @@ nav .pill {
   align-items: center;
 }
 .hero {
-  min-height: min(calc(100svh - 87px), 850px);
-  padding-block: 80px 64px;
+  min-height: min(calc(100svh - 125px), 890px);
+  padding-block: 72px 52px;
 }
 .intro {
   animation: enter 0.55s ease-out;
@@ -215,32 +256,50 @@ p {
   gap: 14px;
   flex-wrap: wrap;
 }
-.times {
+.visit-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 0;
   border-top: 1px solid var(--rule);
-  margin-top: 40px;
+  margin-top: 34px;
   padding-top: 22px;
-  justify-content: space-between;
-  width: min(100%, 384px);
-  font-size: 18px;
-  font-variant-numeric: tabular-nums;
+  width: min(100%, 480px);
+  font-weight: 550;
+  line-height: 1.4;
 }
-.times strong {
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  color: var(--wine);
+.daily-hours {
   border-right: 1px solid var(--rule);
-  padding-right: 26px;
+  padding-right: clamp(18px, 2vw, 30px);
+  white-space: nowrap;
 }
-.times span,
+.next-program {
+  min-height: 44px;
+  padding-left: clamp(18px, 2vw, 30px);
+}
+.visit-summary strong,
+.booking-head {
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--wine);
+  margin-bottom: 7px;
+}
+.visit-summary svg {
+  color: #a95a15;
+}
+.visit-summary .preview-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+}
 .link {
   gap: 9px;
   font-weight: 550;
-}
-.link {
   min-height: 44px;
 }
-.times svg,
 .link svg {
   color: #ae6219;
   width: 21px;
@@ -296,6 +355,52 @@ h2 {
 .ornament + h2 {
   margin-top: 20px;
 }
+.temple-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--wine);
+}
+.temple-picker svg {
+  flex: none;
+}
+.temple-picker:hover select {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.temple-picker select {
+  appearance: none;
+  field-sizing: content;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0 22px 0 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.temple-picker option {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+.temple-picker svg:last-child {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+.offerings h2 {
+  margin-bottom: 12px;
+}
+.preview-note {
+  font-size: 15px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+  max-width: none;
+}
 details,
 li,
 .location {
@@ -319,6 +424,20 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
+summary small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: #685047;
+}
+summary strong {
+  margin-left: auto;
+  color: var(--wine);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 summary:after {
   content: "+";
   font-size: 25px;
@@ -329,24 +448,123 @@ summary:after {
 details[open] summary:after {
   content: "−";
 }
-details p {
-  margin: 0 0 20px;
+.terms {
+  padding-bottom: 20px;
+}
+.terms p {
+  font-size: 16px;
+  margin: 0;
+  max-width: none;
+}
+.terms p + p {
+  margin-top: 6px;
+}
+.terms > button {
+  margin-top: 18px;
+  min-height: 46px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  width: min(92%, 480px);
+  max-width: none;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+dialog::backdrop {
+  background: rgb(48 22 17 / 55%);
+}
+.booking-head,
+.booking-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+}
+.booking-head button {
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px 0 0;
+}
+dialog h3 {
+  font-size: clamp(32px, 6vw, 42px);
+}
+.terms dialog p {
+  margin: 16px 0;
+}
+.terms dialog [role="status"] {
+  min-height: 4.95em;
+}
+.booking-total {
+  border-block: 1px solid var(--rule);
+  padding-block: 16px;
+  gap: 8px;
+  color: var(--wine);
+}
+fieldset {
+  padding: 0;
+  margin: 24px 0 0;
+  border: none;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.slots label {
+  font-size: 15px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 85px;
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--wine);
+}
+.slots input {
+  position: absolute;
+  opacity: 0;
+}
+.slots label:has(:focus-visible) {
+  outline: 3px solid #ad4e16;
+  outline-offset: 2px;
+}
+.slots label:hover {
+  background: #f9efde;
+}
+.slots label:has(:checked) {
+  background: var(--wine);
+  color: white;
+  border-color: var(--wine);
+}
+dialog .pill {
+  width: 100%;
 }
 #services .actions {
-  margin-top: 32px;
+  margin-top: 20px;
   gap: 25px;
 }
 #programs {
-  grid-template-columns: 0.76fr 1.24fr;
+  grid-template-columns: 0.84fr 1.16fr;
+}
+#programs h2 {
+  margin-bottom: 18px;
 }
 #programs p {
   max-width: 34ch;
   margin-bottom: 0;
-}
-p a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
 }
 ul {
   padding: 0;
@@ -354,7 +572,7 @@ ul {
 }
 li {
   display: grid;
-  grid-template-columns: minmax(92px, 18%) 1fr 8ch;
+  grid-template-columns: minmax(92px, 18%) 1fr auto;
   gap: 16px;
   padding: 22px 0;
   line-height: 1.5;
@@ -373,7 +591,24 @@ li span:last-child {
   background: #671d22;
   color: var(--paper);
 }
-#visit :is(h2, h3, p) {
+#visit :is(h2, p) {
+  color: inherit;
+}
+#visit p {
+  max-width: 62ch;
+}
+.visit-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.visit-heading .link {
+  font-weight: 550;
+  color: #ffdb98;
+}
+.visit-heading svg {
   color: inherit;
 }
 #visit :focus-visible {
@@ -390,12 +625,53 @@ li span:last-child {
   gap: 24px;
   line-height: 1.5;
 }
-h3 {
-  font-size: clamp(26px, 2.15vw, 32px);
+.location label {
+  font: 550 clamp(24px, 2vw, 30px) / 1.2 var(--serif);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 16px;
+  min-height: 44px;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+}
+.location input {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--paper);
+  cursor: pointer;
+}
+.location input:checked {
+  border-color: #ffdb98;
+  background: #ffdb98;
+  box-shadow: inset 0 0 0 4px #671d22;
+}
+.location label:hover,
+.location:has(:checked) label {
+  color: #ffdb98;
+}
+.location-hours {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.visit-links {
+  display: flex;
+  gap: 24px;
+  padding-top: 20px;
+}
+.visit-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .directions {
+  min-height: 44px;
   gap: 8px;
   font-weight: 600;
   color: #ffdb98;
@@ -419,12 +695,8 @@ footer .wrap {
   .pill {
     padding: 0 16px;
   }
-  .times {
-    width: min(100%, 348px);
-    font-size: 16px;
-  }
-  .times strong {
-    padding-right: 15px;
+  .temple-bar .site-name {
+    display: none;
   }
   #services .split {
     gap: 6%;
@@ -438,7 +710,7 @@ footer .wrap {
     grid-row: 1 / 3;
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 960px) {
   .bar {
     height: 72px;
   }
@@ -456,6 +728,8 @@ footer .wrap {
   }
   nav.open {
     display: grid;
+    max-height: calc(100dvh - 117px);
+    overflow-y: auto;
     position: absolute;
     top: 100%;
     left: 0;
@@ -473,6 +747,8 @@ footer .wrap {
   nav .pill {
     margin-top: 12px;
   }
+}
+@media (max-width: 850px) {
   .hero,
   .split,
   #programs,
@@ -501,9 +777,20 @@ footer .wrap {
     margin-inline: auto;
     text-wrap: balance;
   }
-  .times {
+  .visit-summary {
     margin: 26px auto 0;
+    text-align: left;
+    grid-template-columns: 36% 1fr;
     padding-top: 18px;
+  }
+  .daily-hours {
+    text-align: center;
+  }
+  .daily-hours strong {
+    justify-content: center;
+  }
+  .visit-summary .preview-note {
+    text-align: center;
   }
   .arch {
     width: min(88%, 410px);
@@ -517,7 +804,29 @@ footer .wrap {
     padding-block: 56px;
   }
 }
+@media (max-width: 675px) {
+  .temple-bar a span {
+    display: none;
+  }
+  .temple-bar a {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .temple-bar .wrap {
+    gap: 0;
+  }
+}
 @media (max-width: 520px) {
+  summary {
+    gap: 8px;
+  }
+  .temple-picker,
+  #services .link {
+    font-size: 15px;
+  }
+  #services .actions {
+    gap: 16px;
+  }
   .brand {
     font-size: min(6vw, 22px);
     gap: 8px;
@@ -544,22 +853,37 @@ footer .wrap {
   .intro .pill {
     flex-grow: 1;
   }
-  .times {
-    font-size: 15px;
-    width: min(100%, 320px);
+  .visit-summary {
+    font-size: 14px;
+    gap: 12px 0;
+    grid-template-columns: auto 1fr;
   }
-  .times strong {
-    padding-right: 12px;
-    letter-spacing: 0.08em;
+  .visit-summary strong {
+    font-size: 11px;
+    gap: 5px;
+    letter-spacing: 0.065em;
   }
-  .times span {
-    gap: 4px;
+  .daily-hours {
+    padding-right: 14px;
   }
-  .times svg {
+  .next-program {
+    padding-left: 14px;
+  }
+  .temple-bar .wrap {
+    width: 94%;
+    gap: 0;
+  }
+  .temple-bar .temple-picker {
+    margin-left: 1vw;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .temple-bar a svg {
     width: 18px;
+    height: 18px;
   }
   li {
-    grid-template-columns: 1fr 8ch;
+    grid-template-columns: 1fr auto;
     gap: 4px;
     padding: 16px 0;
   }
@@ -569,7 +893,17 @@ footer .wrap {
   }
   .location {
     grid-template-columns: 1fr;
-    padding: 22px 0;
+    padding: 18px 0;
+  }
+  .location label {
+    gap: 10px;
+  }
+  .location > div,
+  .directions {
+    margin-left: 30px;
+  }
+  .location > div {
+    text-wrap: balance;
   }
   .directions {
     grid-column: auto;
@@ -583,10 +917,16 @@ footer .wrap {
 @media (max-width: 365px) {
   #services .actions {
     gap: 8px;
-    flex-direction: column;
   }
-  .times strong {
-    padding-right: 8px;
+  .temple-bar .temple-picker {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .temple-bar select {
+    padding-right: 18px;
+  }
+  .next-program svg:last-child {
+    display: none;
   }
   .pill {
     width: 100%;
