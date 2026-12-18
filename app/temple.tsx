@@ -7,18 +7,56 @@ import {
   Navigation,
   Phone,
 } from "lucide-react";
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { directions, office, temples, type Temple } from "./preview";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { closureOn, directions, pacific, phoneLink } from "./calendar";
+import type { Temple } from "./schema";
 
 const Selection = createContext<{
   temple: Temple;
+  temples: Temple[];
+  now: ReturnType<typeof pacific>;
   selectTemple: (temple: Temple) => void;
 } | null>(null);
 
-export function TempleProvider({ children }: { children: ReactNode }) {
-  const [temple, selectTemple] = useState<Temple>(temples[0]);
+export function TempleProvider({
+  children,
+  sites,
+  initialId,
+  timestamp,
+}: {
+  children: ReactNode;
+  sites: Temple[];
+  initialId?: string;
+  timestamp: number;
+}) {
+  const [id, setId] = useState(initialId);
+  const temple = sites.find((t) => t.id === id) || sites[0];
+  const [tick, setTick] = useState(timestamp);
+  useEffect(() => {
+    const update = () => setTick(Date.now());
+    update();
+    const timer = window.setInterval(update, 15_000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
   return (
-    <Selection.Provider value={{ temple, selectTemple }}>
+    <Selection.Provider
+      value={{
+        temple,
+        temples: sites,
+        selectTemple: (t) => setId(t.id),
+        now: pacific(tick),
+      }}
+    >
       {children}
     </Selection.Provider>
   );
@@ -31,7 +69,7 @@ export function useTemple() {
 }
 
 export function TemplePicker() {
-  const { temple, selectTemple } = useTemple();
+  const { temple, temples, selectTemple } = useTemple();
   return (
     <label className="temple-picker">
       <MapPin size={17} />
@@ -66,10 +104,10 @@ export function TempleBar() {
           <Navigation size={16} /> <span>Directions</span>
         </a>
         <a
-          href={office.href}
-          aria-label={"Call temple office at " + office.phone}
+          href={phoneLink(temple)}
+          aria-label={"Call temple office at " + temple.phone}
         >
-          <Phone size={16} /> <span>{office.phone}</span>
+          <Phone size={16} /> <span>{temple.phone}</span>
         </a>
       </div>
     </div>
@@ -77,15 +115,15 @@ export function TempleBar() {
 }
 
 export function Locations() {
-  const { temple, selectTemple } = useTemple();
+  const { temple, temples, selectTemple, now } = useTemple();
   return (
     <section id="visit">
       <div className="wrap">
         <div className="visit-heading">
           <h2>Plan a visit</h2>
-          <a className="link" href={office.href}>
+          <a className="link" href={phoneLink(temple)}>
             <Phone size={18} />
-            Call {office.phone}
+            Call {temple.phone}
           </a>
         </div>
         <p>
@@ -107,16 +145,27 @@ export function Locations() {
               <div>
                 {site.address}
                 <span className="location-hours" data-assumed="">
-                  Daily {site.hours}
+                  {closureOn(site, now)
+                    ? "Closed today"
+                    : "Daily " + site.hours}
                 </span>
               </div>
-              <a
-                className="directions"
-                href={directions(site)}
-                aria-label={"Directions to " + site.name}
-              >
-                Directions <ArrowUpRight size={20} />
-              </a>
+              <div className="location-links">
+                <a
+                  className="directions"
+                  href={"/locations/" + site.id}
+                  aria-label={"Schedule for " + site.name}
+                >
+                  Schedule <ArrowUpRight size={18} />
+                </a>
+                <a
+                  className="directions"
+                  href={directions(site)}
+                  aria-label={"Directions to " + site.name}
+                >
+                  Directions <ArrowUpRight size={20} />
+                </a>
+              </div>
             </div>
           ))}
         </div>

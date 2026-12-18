@@ -17,6 +17,9 @@ for (const [width, height] of [
       /today|tomorrow/,
     );
     await expect(page.locator("h1")).toContainText("Hindu Temple");
+    await expect(page.locator(".hero .nonprofit")).toHaveText(
+      "A tax-exempt 501(c)(3) nonprofit",
+    );
     await page
       .locator(".arch img")
       .evaluate((img: HTMLImageElement) => img.decode());
@@ -42,3 +45,63 @@ for (const [width, height] of [
     await expect(page.locator(".location").first()).toBeInViewport();
   });
 }
+
+test("About and giving retain the temple's words and original links", async ({
+  page,
+}) => {
+  await page.goto(process.env.TEST_URL || "http://localhost:3148");
+  await page.getByRole("link", { name: "About", exact: true }).click();
+  const about = page.locator("#about");
+  await expect(about).toBeInViewport();
+  await expect(about.locator("blockquote")).toContainText("Dream all you can");
+  await expect(about.getByRole("link")).toHaveAttribute(
+    "href",
+    "https://hariomhindutemple.org/about-3/",
+  );
+  const giving = page.locator(".giving");
+  await expect(giving.locator("blockquote")).toContainText("We make a living");
+  await expect(giving).toContainText(
+    "Hari Om Hindu Temple is a tax-exempt 501(c)(3) nonprofit.",
+  );
+  await expect(giving.getByRole("link", { name: /Donate/ })).toHaveAttribute(
+    "href",
+    "https://hariomhindutemple.org/donation/",
+  );
+});
+
+test("Mandala rotation follows scroll in both directions and respects reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(process.env.TEST_URL || "http://localhost:3148");
+  const patterns = page.locator(".hero-patterns");
+  await expect(patterns).toHaveCSS("mask-image", "none");
+  const wheels = await patterns.evaluate((el) =>
+    ["::before", "::after"].map((side) => {
+      const style = getComputedStyle(el, side);
+      return {
+        opacity: Number(style.opacity),
+        mask: style.maskImage,
+        width: parseFloat(style.width),
+      };
+    }),
+  );
+  for (const wheel of wheels) {
+    expect(wheel.opacity).toBeGreaterThan(0);
+    expect(wheel.opacity).toBeLessThan(1);
+    expect(wheel.opacity).toBe(wheels[0].opacity);
+    expect(wheel.mask).toBe("none");
+    expect(wheel.width).toBeGreaterThan(400);
+  }
+  const rotation = () =>
+    patterns.evaluate((el) => getComputedStyle(el, "::before").transform);
+  await expect.poll(rotation).not.toBe("none");
+  const start = await rotation();
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(rotation).not.toBe(start);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(rotation).toBe(start);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(rotation).toBe("none");
+});

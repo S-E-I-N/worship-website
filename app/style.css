@@ -209,6 +209,16 @@ nav .pill {
 .intro {
   animation: enter 0.55s ease-out;
 }
+.intro h1 {
+  margin-bottom: 16px;
+}
+.intro .nonprofit {
+  margin-block: 0;
+  color: var(--wine);
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
 @keyframes enter {
   from {
     opacity: 0;
@@ -267,10 +277,18 @@ p {
   font-weight: 550;
   line-height: 1.4;
 }
+.visit-summary,
+.regular,
+.next-program,
+.offerings,
+.location > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .daily-hours {
   border-right: 1px solid var(--rule);
   padding-right: clamp(18px, 2vw, 30px);
-  white-space: nowrap;
+  max-width: 19ch;
 }
 .next-program {
   min-height: 44px;
@@ -306,23 +324,23 @@ p {
   stroke-width: 1.7;
 }
 .arch {
+  --trim: #a44b32;
   width: min(88%, max(400px, 55svh));
   justify-self: center;
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
-  box-shadow:
-    0 0 0 7px var(--paper),
-    0 0 0 8px var(--gold),
-    0 16px 36px rgba(99, 48, 12, 0.1);
+  outline: 1px solid var(--trim);
+  outline-offset: 7px;
+  box-shadow: 0 16px 36px rgba(99, 48, 12, 0.1);
 }
-/* The trim shares the semicircle's center at 40% of the frame height. */
 .arch-trim {
   position: absolute;
   width: 116%;
   left: -8%;
   bottom: 60%;
-  color: #cc984c;
+  color: var(--trim);
+  stroke-width: 2.6;
 }
 .arch img {
   height: 100%;
@@ -375,6 +393,8 @@ h2 {
 .temple-picker select {
   appearance: none;
   field-sizing: content;
+  text-overflow: ellipsis;
+  min-width: 0;
   min-height: 44px;
   border: 0;
   background: transparent;
@@ -469,6 +489,7 @@ body:has(dialog[open]) {
 dialog {
   color: var(--ink);
   width: min(92%, 480px);
+  max-height: calc(100dvh - 24px);
   max-width: none;
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid var(--rule);
@@ -494,27 +515,72 @@ dialog h3 {
   font-size: clamp(32px, 6vw, 42px);
 }
 .terms dialog p {
-  margin: 16px 0;
+  margin: 12px 0;
+  line-height: 1.45;
 }
 .terms dialog [role="status"] {
-  min-height: 4.95em;
+  min-height: 4.4em;
+}
+.terms dialog [role="status"] strong {
+  display: block;
+  color: var(--wine);
+}
+.terms dialog [role="status"] span {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
 }
 .booking-total {
   border-block: 1px solid var(--rule);
-  padding-block: 16px;
+  padding-block: 12px;
   gap: 8px;
   color: var(--wine);
 }
+.date-label {
+  display: block;
+  margin-top: 16px;
+}
+.date-picker {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--wine);
+}
+.date-picker input {
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: 550;
+  border: none;
+  border-inline: 1px solid var(--rule);
+  padding-inline: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+.date-picker button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 7px;
+}
+.date-picker button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 fieldset {
   padding: 0;
-  margin: 24px 0 0;
+  margin: 16px 0 0;
   border: none;
   min-width: 0;
 }
-legend {
+legend,
+.date-label {
   padding: 0;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 .slots {
   display: flex;
@@ -526,7 +592,7 @@ legend {
   position: relative;
   display: grid;
   place-items: center;
-  flex: 1 1 85px;
+  flex: 1 1 76px;
   min-height: 44px;
   border: 1px solid var(--gold);
   border-radius: 8px;
@@ -541,7 +607,8 @@ legend {
   outline: 3px solid #ad4e16;
   outline-offset: 2px;
 }
-.slots label:hover {
+.slots label:hover,
+.date-picker button:enabled:hover {
   background: #f9efde;
 }
 .slots label:has(:checked) {
@@ -557,7 +624,8 @@ dialog .pill {
   gap: 25px;
 }
 #programs {
-  grid-template-columns: 0.84fr 1.16fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
 }
 #programs h2 {
   margin-bottom: 18px;
@@ -572,7 +640,7 @@ ul {
 }
 li {
   display: grid;
-  grid-template-columns: minmax(92px, 18%) 1fr auto;
+  grid-template-columns: minmax(92px, 19%) 1fr auto;
   gap: 16px;
   padding: 22px 0;
   line-height: 1.5;
@@ -585,6 +653,51 @@ li span:last-child {
 }
 li span:last-child {
   text-align: right;
+}
+blockquote {
+  margin: 0;
+  font: 550 clamp(31px, 3vw, 46px) / 1.15 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--wine);
+  text-wrap: balance;
+}
+#about {
+  border-top: 1px solid var(--rule);
+}
+#about p {
+  margin-bottom: 10px;
+}
+#about .link {
+  width: fit-content;
+}
+#about blockquote {
+  padding-left: clamp(20px, 3vw, 52px);
+  border-left: 2px solid var(--gold);
+}
+.giving {
+  text-align: center;
+  padding-block: clamp(48px, 5.5vw, 84px);
+  background: #f9efde;
+  border-bottom: 1px solid var(--rule);
+}
+.giving .ornament {
+  justify-content: center;
+}
+.giving blockquote {
+  max-width: 33ch;
+  margin: 20px auto;
+}
+.giving p {
+  margin: 0 auto 24px;
+  font-size: 16px;
+  text-wrap: balance;
+  max-width: 70ch;
+}
+.giving p span {
+  display: inline-block;
+}
+.giving .pill {
+  display: inline-flex;
 }
 #visit {
   --rule: #985356;
@@ -620,7 +733,7 @@ li span:last-child {
 .location {
   display: grid;
   align-items: center;
-  grid-template-columns: 1.1fr 1fr auto;
+  grid-template-columns: 1.05fr 1fr auto;
   padding: 28px 0;
   gap: 24px;
   line-height: 1.5;
@@ -705,7 +818,7 @@ footer .wrap {
     grid-template-columns: 1fr auto;
     gap: 8px 24px;
   }
-  .directions {
+  .location-links {
     grid-column: 2;
     grid-row: 1 / 3;
   }
@@ -874,6 +987,7 @@ footer .wrap {
     gap: 0;
   }
   .temple-bar .temple-picker {
+    min-width: 0;
     margin-left: 1vw;
     font-size: 13px;
     gap: 5px;
@@ -898,14 +1012,13 @@ footer .wrap {
   .location label {
     gap: 10px;
   }
-  .location > div,
-  .directions {
+  .location > div {
     margin-left: 30px;
   }
   .location > div {
     text-wrap: balance;
   }
-  .directions {
+  .location-links {
     grid-column: auto;
     grid-row: auto;
     margin-top: 6px;

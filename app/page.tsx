@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUp, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Heart, MapPin } from "lucide-react";
+import { readEdition } from "./store";
 import Navigation from "./nav";
 import { Programs, VisitSummary } from "./programs";
 import Services from "./services";
@@ -49,15 +50,26 @@ function ArchTrim() {
   );
 }
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ temple?: string }>;
+}) {
+  const { temple } = await searchParams;
+  const { published } = readEdition();
   return (
     <div id="home">
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <TempleProvider>
+      <TempleProvider
+        sites={published}
+        initialId={temple}
+        timestamp={Date.now()}
+      >
         <Navigation />
         <main id="main">
+          <div className="hero-patterns" aria-hidden="true" />
           <section className="hero wrap" data-enter="">
             <div className="intro">
               <Lotus />
@@ -66,6 +78,7 @@ export default function Home() {
                 <br />
                 Hindu Temple
               </h1>
+              <p className="nonprofit">A tax-exempt 501(c)(3) nonprofit</p>
               <p>
                 Join us for daily arti, weekly gatherings and Hindu ceremonies
                 in Sacramento and Williams, California.
@@ -105,7 +118,46 @@ export default function Home() {
             </div>
           </section>
           <Programs />
+          <section id="about" className="wrap split">
+            <div>
+              <h2>About the temple</h2>
+              <p>
+                At Hari Om, we gather for morning and evening arti, sing bhajans
+                and serve our neighbors in Sacramento and Williams.
+              </p>
+              <a className="link" href="https://hariomhindutemple.org/about-3/">
+                More about Hari Om <ArrowUpRight />
+              </a>
+            </div>
+            <blockquote cite="https://hariomhindutemple.org/about-3/">
+              “Dream all you can that you will live forever, but live as if you
+              will die today.”
+            </blockquote>
+          </section>
           <Locations />
+          <section
+            id="giving"
+            className="giving"
+            aria-label="Support the temple"
+          >
+            <div className="wrap">
+              <Lotus />
+              <blockquote cite="https://hariomhindutemple.org/">
+                “We make a living of what we get, but we make a life by what we
+                give.”
+              </blockquote>
+              <p>
+                Hari Om Hindu Temple is{" "}
+                <span>a tax-exempt 501(c)(3) nonprofit.</span>
+              </p>
+              <a
+                className="pill"
+                href="https://hariomhindutemple.org/donation/"
+              >
+                <Heart size={17} /> Donate to the temple
+              </a>
+            </div>
+          </section>
         </main>
       </TempleProvider>
       <footer>

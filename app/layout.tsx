@@ -1,6 +1,7 @@
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
+import "./calendar.css";
 
 const title = "Hari Om Hindu Temple | Sacramento & Williams";
 const description =

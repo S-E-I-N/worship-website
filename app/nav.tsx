@@ -39,8 +39,8 @@ export default function Navigation() {
         >
           <a href="#services">Services</a>
           <a href="#programs">Programs &amp; events</a>
+          <a href="#about">About</a>
           <a href="#visit">Locations</a>
-          <a href="https://hariomhindutemple.org/about-3/">About</a>
           <a
             className="pill outline"
             href="https://hariomhindutemple.org/donation/"
