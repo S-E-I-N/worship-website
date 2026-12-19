@@ -21,7 +21,7 @@ body {
   width: min(86%, 1220px);
   margin: auto;
 }
-/* The frost and reflection share a frame behind each section's content. */
+/* Keep the frost behind the content and clear of interactive elements. */
 .glass {
   --gutter: min(2.6vw, 38px);
   --bleed: var(--gutter);
@@ -32,18 +32,15 @@ body {
   --bleed: calc(var(--gutter) - var(--section-space));
 }
 .hero.glass {
-  --bleed: clamp(-28px, -1.6vw, -18px);
+  --bleed: -36px;
 }
-.glass::before,
-.glass::after {
+.glass::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
   inset: calc(-1 * var(--bleed)) calc(-1 * var(--gutter));
   border-radius: clamp(16px, 1.6vw, 24px);
-}
-.glass::before {
   background: var(--paper);
   border: 1px solid rgb(173 112 45 / 26%);
   box-shadow:
@@ -79,39 +76,6 @@ body {
       rgb(143 55 55 / 44%),
       rgb(88 18 27 / 52%)
     );
-  }
-}
-@keyframes glass-shine {
-  from {
-    background-position: 100% 50%;
-  }
-  to {
-    background-position: 0% 50%;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .glass::after {
-      background: linear-gradient(
-          112deg,
-          transparent 39%,
-          rgb(255 241 202 / 19%) 46%,
-          rgb(255 255 255 / 54%) 49%,
-          rgb(255 255 255 / 18%) 51%,
-          transparent 60%
-        )
-        no-repeat;
-      background-size: 250% 100%;
-      animation: glass-shine auto linear both;
-      animation-timeline: view();
-    }
-    .hero::after {
-      animation-timeline: scroll(root block);
-      animation-range: 0px 85svh;
-    }
-    :is(#visit, .editor-banner) .glass::after {
-      opacity: 0.16;
-    }
   }
 }
 a {
@@ -296,8 +260,8 @@ nav .pill {
   align-items: center;
 }
 .hero {
-  min-height: min(calc(100svh - 125px), 890px);
-  padding-block: clamp(76px, 6vw, 96px) 60px;
+  /* Leave room above the portrait for its projecting copper trim. */
+  padding-block: clamp(82px, 4vw + 40px, 94px) 60px;
 }
 .intro {
   animation: enter 0.55s ease-out;
@@ -898,12 +862,14 @@ blockquote {
 }
 footer .wrap {
   padding-block: 24px;
+  gap: 24px;
+}
+footer a {
+  flex: none;
 }
 .template-note {
-  border-top: 1px solid var(--rule);
-  margin: 0;
-  padding: 18px 6%;
-  max-width: none;
+  margin: 0 auto;
+  max-width: 54ch;
   text-align: center;
   text-wrap: balance;
   font-size: 14px;
@@ -998,8 +964,10 @@ footer .wrap {
     --section-space: 56px;
     padding-block: var(--section-space);
   }
-  .hero {
-    gap: 66px;
+  .hero.glass {
+    --bleed: -22px;
+    padding-block: 40px 46px;
+    gap: 52px;
     text-align: center;
   }
   .intro .ornament,
@@ -1045,6 +1013,10 @@ footer .wrap {
   }
 }
 @media (max-width: 675px) {
+  footer .wrap {
+    flex-direction: column;
+    gap: 10px;
+  }
   .temple-bar a span {
     display: none;
   }
@@ -1073,10 +1045,6 @@ footer .wrap {
   }
   .brand span {
     font-size: 31px;
-  }
-  .hero {
-    padding-top: 44px;
-    gap: 68px;
   }
   .ornament svg {
     width: 40px;
@@ -1149,9 +1117,6 @@ footer .wrap {
     grid-column: auto;
     grid-row: auto;
     margin-top: 6px;
-  }
-  footer .wrap {
-    flex-direction: column;
   }
 }
 @media (max-width: 365px) {

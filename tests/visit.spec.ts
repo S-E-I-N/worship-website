@@ -60,9 +60,11 @@ for (const width of [390, 1440]) {
     await expect(dialog.getByRole("radio", { checked: true })).toHaveCount(0);
     await dialog.getByRole("button", { name: "Done" }).click();
     await expect(dialog).toBeHidden();
-    await expect(
-      page.locator("footer a", { hasText: "Contact" }),
-    ).toHaveAttribute("href", "https://hariomhindutemple.org/contact/");
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: "Contact" })).toHaveCount(0);
+    await expect(footer.locator(".brand + .template-note + a")).toHaveText(
+      "Back to top",
+    );
     await expect(page.locator("nav a", { hasText: "Donate" })).toHaveAttribute(
       "href",
       "https://hariomhindutemple.org/donation/",

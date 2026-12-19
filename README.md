@@ -10,7 +10,7 @@ Design preview for [service details (#1)](https://github.com/S-E-I-N/worship-web
 1. Change the temple at the top of the page. The selection carries through the hours, next program, directions and available services. The two Sacramento locations are distinguished by street. The California schedule includes daily arti, weekly programs and a first-Friday event.
 2. Choose **Book a service** and expand **Personal puja** to see the total with required supplies. Select **Preview booking** and choose an appointment date and a sample time. The arrows move one day at a time. Changing the date clears the time. Past times and dates closed to appointments are unavailable, using Pacific time. The preview collects no personal information and sends no request. **Wedding ceremony** shows the provider approval flow.
 3. Under **Plan a visit**, select Williams and choose **View services**. Compare a free visit with an unpriced consultation. Missing prices lead to a phone inquiry.
-4. Phone, maps, contact and donation links are real destinations. The preview itself takes no bookings or payments.
+4. Phone, maps and donation links are real destinations. The preview itself takes no bookings or payments.
 
 ## Staff calendar
 
@@ -37,6 +37,6 @@ Typography and photos are served locally. Layout and reduced-motion rules live i
 
 ## Before publication
 
-Verify photo permissions, service assignments, fees, programs, hours and contact details with temple staff. The [current temple site](https://hariomhindutemple.org/) and [activities directory](https://hariomhindutemple.org/all-activities-2/) supplied initial reference information. The giving quote and nonprofit wording come from the temple homepage. The About section quotes the [temple’s About page](https://hariomhindutemple.org/about-3/). Confirm the current tax status with staff before publishing. The extended About, contact, donations and all activities links still lead to the existing site. Migrate or preserve those routes before switching the domain.
+Verify photo permissions, service assignments, fees, programs, hours and contact details with temple staff. The [current temple site](https://hariomhindutemple.org/) and [activities directory](https://hariomhindutemple.org/all-activities-2/) supplied initial reference information. The giving quote and nonprofit wording come from the temple homepage. The About section quotes the [temple’s About page](https://hariomhindutemple.org/about-3/). Confirm the current tax status with staff before publishing. The extended About, donations and all activities links still lead to the existing site. Migrate or preserve those routes before switching the domain.
 
 Keep the preview notices and `noindex` setting in [app/layout.tsx](app/layout.tsx) until the content is approved and a live scheduler replaces the preview.
