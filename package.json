@@ -5,18 +5,22 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
+    "staff:key": "node scripts/staff-key.mjs",
     "test": "playwright test --workers=3"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "lucide-react": "^1.93.0",
+    "luxon": "^3.7.2",
     "next": "^16.5.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

@@ -1,0 +1,177 @@
+.editor-banner {
+  padding: clamp(36px, 4vw, 66px) 0;
+  background: #671d22;
+  color: var(--paper);
+}
+.editor-banner span {
+  color: #ffdb98;
+  font-weight: 600;
+}
+.editor-banner h1 {
+  margin: 14px 0;
+  color: inherit;
+  font-size: clamp(44px, 6vw, 78px);
+}
+.editor-banner p {
+  max-width: none;
+  margin: 0;
+  font-size: 16px;
+  color: inherit;
+}
+.staff {
+  padding-bottom: 90px;
+}
+.staff .wrap {
+  max-width: 1050px;
+}
+.staff .signin {
+  max-width: 440px;
+  margin-top: 48px;
+  display: grid;
+  gap: 24px;
+}
+.staff form {
+  min-width: 0;
+}
+#edit-calendar {
+  margin-top: 40px;
+}
+.staff .signin h2,
+.entries h2 {
+  font-size: clamp(32px, 4vw, 46px);
+}
+.staff fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.staff button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+.staff .link {
+  color: var(--wine);
+}
+.staff label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 0;
+}
+.staff :is(form, .toolbar) :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #b79570;
+  border-radius: 6px;
+  min-height: 46px;
+  padding: 10px;
+  color: var(--ink);
+  font:
+    400 16px "DM Sans Variable",
+    sans-serif;
+}
+.staff :is(.toolbar, .exception, .cancel-date, .edit-state, .editor-tabs) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.staff .toolbar,
+.staff .edit-state {
+  justify-content: space-between;
+}
+.staff .toolbar,
+.staff .exception {
+  align-items: end;
+}
+.staff .toolbar {
+  margin-top: 32px;
+}
+.staff .edit-state {
+  padding-block: 10px;
+  min-height: 62px;
+  color: #634b37;
+}
+.staff .pill {
+  min-height: 46px;
+}
+.staff .editor-tabs {
+  gap: 4px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.editor-tabs button {
+  border-bottom: 3px solid transparent;
+  padding: 12px 0;
+  font-weight: 550;
+  min-height: 46px;
+}
+.editor-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--wine);
+}
+.staff .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  padding: 28px 0;
+}
+.staff .fields .wide {
+  grid-column: 1/-1;
+}
+.staff label.check {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+}
+.staff .check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wine);
+}
+.staff [role="alert"] {
+  padding: 14px;
+  background: #faead9;
+  color: var(--wine);
+}
+.staff details {
+  overflow-wrap: anywhere;
+}
+.staff .entries {
+  margin-top: 18px;
+}
+.staff .entries p {
+  max-width: none;
+  font-size: 16px;
+}
+.staff .archive-title {
+  margin: 36px 0 20px;
+  font-size: 36px;
+}
+.staff .remove {
+  justify-self: start;
+}
+@media (max-width: 720px) {
+  .staff .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .staff .toolbar :is(label, .actions, .pill) {
+    width: 100%;
+  }
+  .staff .edit-state {
+    gap: 0 10px;
+  }
+  .staff .editor-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .staff .editor-tabs button {
+    font-size: 15px;
+  }
+}
