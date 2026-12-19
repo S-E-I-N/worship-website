@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUp, ArrowUpRight, Heart, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart, MapPin } from "lucide-react";
 import { readEdition } from "./store";
 import Footer from "./footer";
 import Navigation from "./nav";
@@ -161,17 +161,7 @@ export default async function Home({
           </section>
         </main>
       </TempleProvider>
-      <Footer>
-        <div className="wrap">
-          <a className="brand" href="#home">
-            <span aria-hidden>ॐ</span> Hari Om Hindu Temple
-          </a>
-          <a href="https://hariomhindutemple.org/contact/">Contact</a>
-          <a href="#home">
-            Back to top <ArrowUp size={17} />
-          </a>
-        </div>
-      </Footer>
+      <Footer home />
     </div>
   );
 }

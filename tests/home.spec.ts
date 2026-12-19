@@ -112,7 +112,7 @@ test("About and giving retain the temple's words and original links", async ({
   );
 });
 
-test("Mandala rotation and glass shine follow scroll and respect reduced motion", async ({
+test("Only the mandalas rotate on scroll and they respect reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -138,25 +138,23 @@ test("Mandala rotation and glass shine follow scroll and respect reduced motion"
   }
   const rotation = () =>
     patterns.evaluate((el) => getComputedStyle(el, "::before").transform);
-  const shine = () =>
-    page
-      .locator(".hero")
-      .evaluate((el) => getComputedStyle(el, "::after").backgroundPosition);
   await expect.poll(rotation).not.toBe("none");
   const start = await rotation();
-  const initialShine = await shine();
   await page.evaluate(() => window.scrollTo(0, 300));
   await expect.poll(rotation).not.toBe(start);
-  await expect.poll(shine).not.toBe(initialShine);
+  const animatedGlass = await page
+    .locator(".glass")
+    .evaluateAll((panels) =>
+      panels.some((panel) =>
+        ["::before", "::after"].some(
+          (layer) => getComputedStyle(panel, layer).animationName !== "none",
+        ),
+      ),
+    );
+  expect(animatedGlass).toBe(false);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect.poll(rotation).toBe(start);
-  await expect.poll(shine).toBe(initialShine);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => window.scrollTo(0, 300));
   await expect.poll(rotation).toBe("none");
-  expect(
-    await page
-      .locator(".hero")
-      .evaluate((el) => getComputedStyle(el, "::after").animationName),
-  ).toBe("none");
 });
