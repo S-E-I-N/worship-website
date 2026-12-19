@@ -82,6 +82,11 @@ test("Staff can save, review, publish, then see a holiday, closure and expiring 
   );
   await visitor.getByRole("link", { name: "Private services" }).click();
   const puja = visitor.locator("details").filter({ hasText: "Personal puja" });
+  // Wait for the booking calendar to pick up the visitor's simulated Pacific day.
+  await expect(puja.locator('input[type="date"]')).toHaveAttribute(
+    "min",
+    "2030-12-24",
+  );
   await puja.locator("summary").click();
   await puja.getByRole("button", { name: "Preview booking" }).click();
   const booking = visitor.getByRole("dialog");

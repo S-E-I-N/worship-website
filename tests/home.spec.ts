@@ -46,12 +46,12 @@ for (const [width, height] of [
   });
 }
 
-test("The text sections have frosted backings and the photo trim stays clear", async ({
+test("The banner shares one glass panel and the event mandala stays sharp", async ({
   page,
 }) => {
   await page.goto(process.env.TEST_URL || "http://localhost:3148");
   for (const selector of [
-    ".intro",
+    ".hero",
     ".offerings",
     "#programs",
     "#about",
@@ -64,9 +64,29 @@ test("The text sections have frosted backings and the photo trim stays clear", a
     });
     expect(frost, selector).toEqual([expect.stringContaining("blur("), "none"]);
   }
-  const arch = page.locator(".arch");
+  const arch = page.locator(".hero.glass .arch");
+  await expect(page.locator(".hero.glass .intro")).toBeVisible();
   await expect(arch).toHaveCSS("backdrop-filter", "none");
   await expect(arch).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const event = page.locator(".special").first();
+  await expect(event).toBeVisible();
+  expect(
+    await event.evaluate(
+      (el) => getComputedStyle(el, "::after").backdropFilter,
+    ),
+  ).toBe("none");
+});
+
+test("The footer identifies the template on the homepage and location pages", async ({
+  page,
+}) => {
+  const base = process.env.TEST_URL || "http://localhost:3148";
+  for (const path of ["/", "/locations/la-mancha"]) {
+    await page.goto(new URL(path, base).href);
+    await expect(page.locator("footer")).toContainText(
+      "This site is a design template only and does not represent Hari Om Hindu Temple.",
+    );
+  }
 });
 
 test("About and giving retain the temple's words and original links", async ({
@@ -92,7 +112,7 @@ test("About and giving retain the temple's words and original links", async ({
   );
 });
 
-test("Mandala rotation follows scroll in both directions and respects reduced motion", async ({
+test("Mandala rotation and glass shine follow scroll and respect reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -118,13 +138,25 @@ test("Mandala rotation follows scroll in both directions and respects reduced mo
   }
   const rotation = () =>
     patterns.evaluate((el) => getComputedStyle(el, "::before").transform);
+  const shine = () =>
+    page
+      .locator(".hero")
+      .evaluate((el) => getComputedStyle(el, "::after").backgroundPosition);
   await expect.poll(rotation).not.toBe("none");
   const start = await rotation();
+  const initialShine = await shine();
   await page.evaluate(() => window.scrollTo(0, 300));
   await expect.poll(rotation).not.toBe(start);
+  await expect.poll(shine).not.toBe(initialShine);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect.poll(rotation).toBe(start);
+  await expect.poll(shine).toBe(initialShine);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => window.scrollTo(0, 300));
   await expect.poll(rotation).toBe("none");
+  expect(
+    await page
+      .locator(".hero")
+      .evaluate((el) => getComputedStyle(el, "::after").animationName),
+  ).toBe("none");
 });

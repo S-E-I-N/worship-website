@@ -99,7 +99,7 @@ export function Programs({ single = false }: { single?: boolean }) {
         {events.map((event, index) => (
           <article className="special" key={index}>
             <time dateTime={event.date}>
-              {dateLabel(event.date)} · {timeRange(event)}
+              {dateLabel(event.date)} <span>{timeRange(event)}</span>
             </time>
             <h3>{event.name}</h3>
             {event.description && <p>{event.description}</p>}

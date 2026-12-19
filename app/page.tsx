@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUp, ArrowUpRight, Heart, MapPin } from "lucide-react";
 import { readEdition } from "./store";
+import Footer from "./footer";
 import Navigation from "./nav";
 import { Programs, VisitSummary } from "./programs";
 import Services from "./services";
@@ -70,8 +71,8 @@ export default async function Home({
         <Navigation />
         <main id="main">
           <div className="hero-patterns" aria-hidden="true" />
-          <section className="hero wrap" data-enter="">
-            <div className="intro glass">
+          <section className="hero wrap glass" data-enter="">
+            <div className="intro">
               <Lotus />
               <h1>
                 Hari Om
@@ -160,7 +161,7 @@ export default async function Home({
           </section>
         </main>
       </TempleProvider>
-      <footer>
+      <Footer>
         <div className="wrap">
           <a className="brand" href="#home">
             <span aria-hidden>ॐ</span> Hari Om Hindu Temple
@@ -170,7 +171,7 @@ export default async function Home({
             Back to top <ArrowUp size={17} />
           </a>
         </div>
-      </footer>
+      </Footer>
     </div>
   );
 }

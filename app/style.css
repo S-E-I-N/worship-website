@@ -21,7 +21,7 @@ body {
   width: min(86%, 1220px);
   margin: auto;
 }
-/* Keep the frost behind the copy, leaving the photographs and trim clear. */
+/* The frost and reflection share a frame behind each section's content. */
 .glass {
   --gutter: min(2.6vw, 38px);
   --bleed: var(--gutter);
@@ -31,25 +31,24 @@ body {
 .split.glass {
   --bleed: calc(var(--gutter) - var(--section-space));
 }
+.hero.glass {
+  --bleed: clamp(-28px, -1.6vw, -18px);
+}
 .glass::before,
-.special::after {
+.glass::after {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  background: var(--paper);
+  inset: calc(-1 * var(--bleed)) calc(-1 * var(--gutter));
+  border-radius: clamp(16px, 1.6vw, 24px);
 }
 .glass::before {
-  inset: calc(-1 * var(--bleed)) calc(-1 * var(--gutter));
+  background: var(--paper);
   border: 1px solid rgb(173 112 45 / 26%);
-  border-radius: clamp(16px, 1.6vw, 24px);
   box-shadow:
     inset 0 1px 1px rgb(255 255 255 / 80%),
     0 12px 36px rgb(92 47 9 / 6%);
-}
-.special::after {
-  inset: 0;
-  background: #f9efde;
 }
 :is(#visit, .editor-banner) .glass::before {
   background: #671d22;
@@ -62,15 +61,14 @@ body {
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   .glass::before,
-  .special::after,
   header,
   footer,
   .site-links,
   .staff :is(.toolbar, .edit-state) {
     background: linear-gradient(
       125deg,
-      rgb(255 255 255 / 58%),
-      rgb(255 247 228 / 38%)
+      rgb(255 255 255 / 46%),
+      rgb(255 247 228 / 28%)
     );
     -webkit-backdrop-filter: blur(3px) saturate(115%);
     backdrop-filter: blur(3px) saturate(115%);
@@ -78,14 +76,42 @@ body {
   :is(#visit, .editor-banner) .glass::before {
     background: linear-gradient(
       125deg,
-      rgb(143 55 55 / 54%),
-      rgb(88 18 27 / 64%)
+      rgb(143 55 55 / 44%),
+      rgb(88 18 27 / 52%)
     );
   }
-  .special::after {
-    background: rgb(255 246 224 / 50%);
-    -webkit-backdrop-filter: blur(1.5px);
-    backdrop-filter: blur(1.5px);
+}
+@keyframes glass-shine {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0% 50%;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .glass::after {
+      background: linear-gradient(
+          112deg,
+          transparent 39%,
+          rgb(255 241 202 / 19%) 46%,
+          rgb(255 255 255 / 54%) 49%,
+          rgb(255 255 255 / 18%) 51%,
+          transparent 60%
+        )
+        no-repeat;
+      background-size: 250% 100%;
+      animation: glass-shine auto linear both;
+      animation-timeline: view();
+    }
+    .hero::after {
+      animation-timeline: scroll(root block);
+      animation-range: 0px 85svh;
+    }
+    :is(#visit, .editor-banner) .glass::after {
+      opacity: 0.16;
+    }
   }
 }
 a {
@@ -271,7 +297,7 @@ nav .pill {
 }
 .hero {
   min-height: min(calc(100svh - 125px), 890px);
-  padding-block: 72px 52px;
+  padding-block: clamp(76px, 6vw, 96px) 60px;
 }
 .intro {
   animation: enter 0.55s ease-out;
@@ -571,7 +597,7 @@ dialog::backdrop {
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   dialog {
-    background: rgb(255 251 243 / 86%);
+    background: rgb(255 251 243 / 79%);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     box-shadow: 0 18px 56px rgb(57 21 11 / 22%);
@@ -873,6 +899,16 @@ blockquote {
 footer .wrap {
   padding-block: 24px;
 }
+.template-note {
+  border-top: 1px solid var(--rule);
+  margin: 0;
+  padding: 18px 6%;
+  max-width: none;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 14px;
+  color: #67483e;
+}
 @media (max-width: 1000px) {
   .wrap {
     width: 90%;
@@ -949,7 +985,6 @@ footer .wrap {
   .glass.wrap {
     width: 86%;
   }
-  .intro,
   .offerings {
     margin-inline: 2vw;
   }

@@ -180,10 +180,29 @@
   background: #f9efde;
   overflow-wrap: anywhere;
 }
+.special {
+  container-type: inline-size;
+}
 .special::before {
   width: 270px;
   right: -105px;
   top: -120px;
+}
+.special time span::before {
+  content: "· ";
+}
+/* Make room for the unblurred ornament when a date and time need two lines. */
+@container (max-width: 390px) {
+  .special::before {
+    right: -140px;
+    top: -170px;
+  }
+  .special time span {
+    display: block;
+  }
+  .special time span::before {
+    content: none;
+  }
 }
 .special h3,
 .flyer h3 {
